@@ -1111,11 +1111,12 @@
 
     window.onYouTubeIframeAPIReady = function () {
       ytReady = true;
-      if (pendingYtId) {
-        const id = pendingYtId;
-        pendingYtId = null;
-        mountYouTubePlayer(id, true);
+      // Attach API controller to existing iframe if one is already mounted, without creating a duplicate player
+      const existingIframe = document.getElementById('ytIframeEl');
+      if (existingIframe && !ytPlayer && window.YT && window.YT.Player) {
+        bindYtApiToIframe();
       }
+      pendingYtId = null;
     };
 
     function buildYouTubeEmbedUrl(videoId, autoplay, playlistId) {
@@ -1161,40 +1162,25 @@
       banner.classList.remove('flex');
     }
 
-    function mountYouTubePlayer(videoId, autoplay, playlistId) {
-      el('ytStage').classList.remove('hidden');
-      el('audioStage').classList.add('hidden');
-      el('localVideoEl').classList.add('hidden');
-      hideYtError();
-
-      if (ytPlayer && typeof ytPlayer.loadVideoById === 'function') {
-        ytPlayer.setVolume(state.muted ? 0 : state.volume);
-        if (playlistId && typeof ytPlayer.loadPlaylist === 'function') {
-          ytPlayer.loadPlaylist({ list: playlistId, listType: 'playlist', index: 0 });
-          return;
-        }
-        if (videoId) {
-          if (autoplay) ytPlayer.loadVideoById(videoId);
-          else ytPlayer.cueVideoById(videoId);
-          return;
-        }
+    function destroyYouTubePlayer() {
+      pendingYtId = null;
+      if (ytPlayer) {
+        try { ytPlayer.stopVideo && ytPlayer.stopVideo(); } catch (e) {}
+        try { ytPlayer.destroy && ytPlayer.destroy(); } catch (e) {}
+        ytPlayer = null;
       }
+      const mount = el('ytPlayerMount');
+      if (mount) mount.innerHTML = '';
+    }
 
-      // Create iframe explicitly WITH referrerpolicy="strict-origin-when-cross-origin" to prevent YouTube Error 153
-      const embedUrl = buildYouTubeEmbedUrl(videoId, autoplay, playlistId);
-      el('ytPlayerMount').innerHTML = `<iframe id="ytIframeEl" class="w-full h-full" src="${embedUrl}" title="Duy Nhất Pro YouTube Player" frameborder="0" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>`;
-
-      if (!ytReady || !window.YT || !window.YT.Player) {
-        pendingYtId = videoId;
-        return;
-      }
-
+    function bindYtApiToIframe() {
+      if (!ytReady || !window.YT || !window.YT.Player) return;
+      if (!document.getElementById('ytIframeEl')) return;
       try {
         ytPlayer = new YT.Player('ytIframeEl', {
           events: {
             onReady: (e) => {
-              e.target.setVolume(state.muted ? 0 : state.volume);
-              if (autoplay) e.target.playVideo();
+              try { e.target.setVolume(state.muted ? 0 : state.volume); } catch (err) {}
             },
             onStateChange: (e) => {
               if (e.data === YT.PlayerState.PLAYING) {
@@ -1212,7 +1198,24 @@
           }
         });
       } catch (err) {
-        // Keep direct iframe running if API bind fails
+        ytPlayer = null;
+      }
+    }
+
+    function mountYouTubePlayer(videoId, autoplay, playlistId) {
+      // Strictly destroy any previous YouTube player/iframe so two songs can NEVER overlap
+      destroyYouTubePlayer();
+
+      el('ytStage').classList.remove('hidden');
+      el('audioStage').classList.add('hidden');
+      el('localVideoEl').classList.add('hidden');
+      hideYtError();
+
+      const embedUrl = buildYouTubeEmbedUrl(videoId, autoplay, playlistId);
+      el('ytPlayerMount').innerHTML = `<iframe id="ytIframeEl" class="w-full h-full" src="${embedUrl}" title="Duy Nhất Pro YouTube Player" frameborder="0" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>`;
+
+      if (ytReady && window.YT && window.YT.Player) {
+        bindYtApiToIframe();
       }
     }
 
@@ -1347,14 +1350,12 @@
     // =========================================================================
     // 7. UNIFIED PLAYBACK ENGINE
     // =========================================================================
-    function stopAllEngines() {
-      // Stop YouTube
-      if (ytPlayer && typeof ytPlayer.pauseVideo === 'function') {
-        try { ytPlayer.pauseVideo(); } catch (e) {}
-      }
+    function stopAllEngines(resetToIdleStage = false) {
+      // Completely destroy YouTube player & remove iframe from DOM so nothing ever plays invisibly
+      destroyYouTubePlayer();
       // Stop HLS / HTML5 Audio
       if (hlsInstance) {
-        hlsInstance.destroy();
+        try { hlsInstance.destroy(); } catch (e) {}
         hlsInstance = null;
       }
       audioEl.pause();
@@ -1367,6 +1368,18 @@
       // Stop Ambient
       stopAmbient();
       setPlayingUI(false);
+
+      if (resetToIdleStage) {
+        el('ytStage').classList.add('hidden');
+        el('localVideoEl').classList.add('hidden');
+        el('audioStage').classList.remove('hidden');
+        el('audioSeekWrap').classList.add('hidden');
+        el('stageStatusPill').classList.add('hidden');
+        el('stageQuickPlayBtn').classList.remove('hidden');
+        el('stageBadge').textContent = 'DUY NHẤT PRO PLAYER';
+        el('stageTitle').textContent = state.currentTrack ? state.currentTrack.title : 'Đã dừng phát';
+        el('stageSubtitle').textContent = 'Đã dừng hoàn toàn · Nhấn nút Phát để nghe lại';
+      }
     }
 
     function playTrack(track, queue) {
@@ -2461,8 +2474,8 @@
     el('btnNext').addEventListener('click', playNext);
     el('btnPrev').addEventListener('click', playPrev);
     el('btnStopAll').addEventListener('click', () => {
-      stopAllEngines();
-      showToast('Đã dừng phát');
+      stopAllEngines(true);
+      showToast('Đã dừng hoàn toàn mọi nguồn phát');
     });
     el('btnLikeCurrent').addEventListener('click', () => {
       if (state.currentTrack) toggleFavorite(state.currentTrack.id);
