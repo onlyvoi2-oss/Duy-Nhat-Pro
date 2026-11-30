@@ -170,6 +170,10 @@
             <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 19V6l12-3v13M9 19c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2z"/></svg>
             <span>Nhạc & Giải Trí</span>
           </button>
+          <button data-nav="ytmusic" class="sidebar-item w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm text-left">
+            <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3"/></svg>
+            <span>YouTube Music</span>
+          </button>
           <button data-nav="radio" class="sidebar-item w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm text-left">
             <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4.9 19.1C1 15.2 1 8.8 4.9 4.9M7.8 16.2c-2.3-2.3-2.3-6.1 0-8.5M16.2 7.8c2.3 2.3 2.3 6.1 0 8.5M19.1 4.9C23 8.8 23 15.1 19.1 19M12 12h.01"/></svg>
             <span>Radio VOV & FM</span>
@@ -360,18 +364,21 @@
           </div>
         </section>
 
-        <!-- 3. Four Main Category Tabs (Exact screenshot layout) -->
-        <section class="grid grid-cols-2 sm:grid-cols-4 gap-2.5" id="mainCategoryTabs">
-          <button data-cat="youtube" class="cat-tab pill-active px-3 py-2.5 rounded-xl text-xs sm:text-sm font-semibold flex items-center justify-center gap-2 transition">
+        <!-- 3. Main Category Tabs -->
+        <section class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-2.5" id="mainCategoryTabs">
+          <button data-cat="youtube" class="cat-tab pill-active px-3 py-2.5 rounded-xl text-xs sm:text-sm font-semibold flex items-center justify-center gap-1.5 transition">
             <span>🎵</span><span>Nhạc YouTube</span>
           </button>
-          <button data-cat="radio" class="cat-tab pill-idle px-3 py-2.5 rounded-xl text-xs sm:text-sm font-semibold flex items-center justify-center gap-2 transition">
+          <button data-cat="ytmusic" class="cat-tab pill-idle px-3 py-2.5 rounded-xl text-xs sm:text-sm font-semibold flex items-center justify-center gap-1.5 transition">
+            <span>🎧</span><span>YouTube Music</span>
+          </button>
+          <button data-cat="radio" class="cat-tab pill-idle px-3 py-2.5 rounded-xl text-xs sm:text-sm font-semibold flex items-center justify-center gap-1.5 transition">
             <span>📻</span><span>Radio VOV & FM</span>
           </button>
-          <button data-cat="movies" class="cat-tab pill-idle px-3 py-2.5 rounded-xl text-xs sm:text-sm font-semibold flex items-center justify-center gap-2 transition">
+          <button data-cat="movies" class="cat-tab pill-idle px-3 py-2.5 rounded-xl text-xs sm:text-sm font-semibold flex items-center justify-center gap-1.5 transition">
             <span>🎬</span><span>Xem Phim & Giải Trí</span>
           </button>
-          <button data-cat="tv" class="cat-tab pill-idle px-3 py-2.5 rounded-xl text-xs sm:text-sm font-semibold flex items-center justify-center gap-2 transition">
+          <button data-cat="tv" class="cat-tab pill-idle px-3 py-2.5 rounded-xl text-xs sm:text-sm font-semibold flex items-center justify-center gap-1.5 transition col-span-2 sm:col-span-1">
             <span>📺</span><span>Xem Tivi VTV</span>
           </button>
         </section>
@@ -516,6 +523,32 @@
           </div>
         </section>
 
+        <!-- PANEL A2: YOUTUBE MUSIC -->
+        <section id="panelYtMusic" class="hidden space-y-3.5">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <h3 class="text-sm font-bold flex items-center gap-1.5"><span>🎧</span><span>YouTube Music — Phát Playlist & Bài Hát Trực Tiếp</span></h3>
+              <p class="text-xs text-[var(--text-muted)]">Dán link <strong>music.youtube.com</strong> (bài hát hoặc playlist) để nghe liên tục ngay trong ứng dụng, không mở trang ngoài.</p>
+            </div>
+          </div>
+
+          <form id="ytMusicForm" class="flex flex-wrap sm:flex-nowrap gap-2">
+            <input id="ytMusicNameInput" type="text" placeholder="Tên gợi nhớ (không bắt buộc)" class="w-full sm:w-48 px-3 py-2.5 rounded-xl surface-card text-xs focus:outline-none focus:border-emerald-500" />
+            <input id="ytMusicUrlInput" type="text" placeholder="Dán link music.youtube.com/watch?v=... hoặc playlist?list=..." class="flex-1 min-w-0 px-3.5 py-2.5 rounded-xl surface-card text-xs focus:outline-none focus:border-emerald-500" />
+            <button type="submit" class="px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold shrink-0 transition">▶ Phát & Lưu</button>
+          </form>
+
+          <div class="flex flex-wrap items-center gap-2" id="ytmFilterChips">
+            <button data-ytm-cat="all" class="ytm-chip pill-active px-3 py-1.5 rounded-full text-xs font-medium transition">Tất cả</button>
+            <button data-ytm-cat="Bolero" class="ytm-chip pill-idle px-3 py-1.5 rounded-full text-xs font-medium transition">Bolero</button>
+            <button data-ytm-cat="V-Pop & Chill" class="ytm-chip pill-idle px-3 py-1.5 rounded-full text-xs font-medium transition">V-Pop & Chill</button>
+            <button data-ytm-cat="Nhạc Trịnh" class="ytm-chip pill-idle px-3 py-1.5 rounded-full text-xs font-medium transition">Nhạc Trịnh</button>
+            <button data-ytm-cat="Đã lưu" class="ytm-chip pill-idle px-3 py-1.5 rounded-full text-xs font-medium transition">Đã lưu của bạn</button>
+          </div>
+
+          <div id="ytMusicList" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5"></div>
+        </section>
+
         <!-- PANEL B: RADIO VOV & FM -->
         <section id="panelRadio" class="hidden space-y-3.5">
           <div class="flex flex-wrap items-center justify-between gap-2">
@@ -642,6 +675,18 @@
       { id: 'plrqhgNHgHY', title: 'Mơ, Giấc Mơ Trưa, Từng Là, Dấu Mưa - Nhạc Chill Thư Giãn', artist: 'Soul Tracks', duration: '1:29:33', genre: 'Lofi Chill', type: 'yt' }
     ];
 
+    const YOUTUBE_MUSIC_ITEMS = [
+      { id: 'PLFZ5yr3bsnSJ_AO1GVppsjB4mLPysGy6I', playlistId: 'PLFZ5yr3bsnSJ_AO1GVppsjB4mLPysGy6I', title: 'Tuyển Tập Bolero Lệ Quyên Official', artist: 'YouTube Music Playlist · Lệ Quyên Official', category: 'Bolero', type: 'ytPlaylist' },
+      { id: 'PLwatvzbZlxQ2GmwK74-4ZGvMmp2Pz_1jZ', playlistId: 'PLwatvzbZlxQ2GmwK74-4ZGvMmp2Pz_1jZ', title: 'Nhạc Bolero Trữ Tình Chọn Lọc Hay Nhất', artist: 'YouTube Music Playlist · Phố Tây Bolero', category: 'Bolero', type: 'ytPlaylist' },
+      { id: 'PL1Dw8zP9anQ-rqYkio_Hyp_j832P7seA8', playlistId: 'PL1Dw8zP9anQ-rqYkio_Hyp_j832P7seA8', title: '100 Ca Khúc Bolero Xưa Hay Nhất', artist: 'YouTube Music Playlist · Đại Nhạc Hội', category: 'Bolero', type: 'ytPlaylist' },
+      { id: 'PL1Llfv6kGzR7ZHA-63ucKnHjOVXpqkFPk', playlistId: 'PL1Llfv6kGzR7ZHA-63ucKnHjOVXpqkFPk', title: 'Ca Nhạc Bolero Trữ Tình Hải Ngoại', artist: 'YouTube Music Playlist · Khánh Băng Bolero', category: 'Bolero', type: 'ytPlaylist' },
+      { id: 'PLMk-tyR9x-qD8C88ETB9AfybhBTPi-HvF', playlistId: 'PLMk-tyR9x-qD8C88ETB9AfybhBTPi-HvF', title: 'Nhạc Trẻ Ballad Hot Trend 2026', artist: 'YouTube Music Playlist · Sola Chill Music', category: 'V-Pop & Chill', type: 'ytPlaylist' },
+      { id: 'PLriqAS6mxpkPdpG8dBH99ILi2pW4peHcy', playlistId: 'PLriqAS6mxpkPdpG8dBH99ILi2pW4peHcy', title: 'Nhạc Trẻ V-Pop Ballad & Lofi Chill', artist: 'YouTube Music Playlist · Vietnamese Music Room', category: 'V-Pop & Chill', type: 'ytPlaylist' },
+      { id: 'PLWOMJMW_HwezgrgxP4AhkaBOMAmX_PT44', playlistId: 'PLWOMJMW_HwezgrgxP4AhkaBOMAmX_PT44', title: 'Nhạc Trịnh Công Sơn Hay Nhất — Khánh Ly', artist: 'YouTube Music Playlist · Ca Sĩ Khánh Ly', category: 'Nhạc Trịnh', type: 'ytPlaylist' },
+      { id: 'PLxsVwr-U0HElzQLPV9PwkQGbxFyvstyg3', playlistId: 'PLxsVwr-U0HElzQLPV9PwkQGbxFyvstyg3', title: 'Tuyển Tập Nhạc Trịnh Hay Nhất — Hồng Nhung', artist: 'YouTube Music Playlist · Hồng Nhung', category: 'Nhạc Trịnh', type: 'ytPlaylist' },
+      { id: 'PLbBnC8GyXx6N8Yec_Z82IaZWDX3PUipEK', playlistId: 'PLbBnC8GyXx6N8Yec_Z82IaZWDX3PUipEK', title: 'List Nhạc Trịnh Công Sơn — Bùi Lan Hương', artist: 'YouTube Music Playlist · Bùi Lan Hương', category: 'Nhạc Trịnh', type: 'ytPlaylist' }
+    ];
+
     const DEFAULT_RADIO_STATIONS = [
       { id: 'vov1', title: 'VOV1 - Thời Sự Quốc Gia', artist: '100 MHz FM · 675 KHz AM', streamUrl: 'https://audio-lss.vov.vn/live/vov1.m3u8', type: 'radio' },
       { id: 'vov2', title: 'VOV2 - Văn Hóa, Xã Hội & Dân Tộc', artist: '96.5 MHz FM · 549 KHz AM', streamUrl: 'https://audio-lss.vov.vn/live/vov2.m3u8', type: 'radio' },
@@ -699,6 +744,8 @@
       searchQuery: '',
       activeGenre: '',
       customTracks: loadStore('customTracks', []),
+      customYtMusic: loadStore('customYtMusic', []),
+      ytmFilter: 'all',
       customRadios: loadStore('customRadios', []),
       localFiles: [],            // session object URLs
       favorites: loadStore('favorites', ['wtwk70IbF1U', 'HjrvKAeAFsk']),
@@ -761,7 +808,14 @@
     function extractYoutubeId(input) {
       const s = (input || '').trim();
       if (/^[a-zA-Z0-9_-]{11}$/.test(s)) return s;
-      const m = s.match(/(?:youtube\.com\/(?:watch\?v=|embed\/|live\/|shorts\/)|youtu\.be\/)([a-zA-Z0-9_-]{11})/);
+      const m = s.match(/(?:(?:music\.)?youtube\.com\/(?:watch\?(?:[^#]*&)?v=|embed\/|live\/|shorts\/)|youtu\.be\/)([a-zA-Z0-9_-]{11})/);
+      return m ? m[1] : null;
+    }
+
+    function extractYoutubePlaylistId(input) {
+      const s = (input || '').trim();
+      if (/^(PL|OLAK5uy_|RD|UU|FL)[a-zA-Z0-9_-]{8,}$/.test(s)) return s;
+      const m = s.match(/[?&]list=([a-zA-Z0-9_-]+)/);
       return m ? m[1] : null;
     }
 
@@ -775,7 +829,9 @@
     function getAllKnownTracks() {
       return [
         ...state.customTracks,
+        ...state.customYtMusic,
         ...YOUTUBE_TRACKS,
+        ...YOUTUBE_MUSIC_ITEMS,
         ...DEFAULT_RADIO_STATIONS,
         ...state.customRadios,
         ...MOVIE_ITEMS,
@@ -807,7 +863,7 @@
       }
     };
 
-    function buildYouTubeEmbedUrl(videoId, autoplay) {
+    function buildYouTubeEmbedUrl(videoId, autoplay, playlistId) {
       const params = new URLSearchParams({
         autoplay: autoplay ? '1' : '0',
         rel: '0',
@@ -815,11 +871,16 @@
         playsinline: '1',
         enablejsapi: '1'
       });
+      if (playlistId) {
+        params.set('listType', 'playlist');
+        params.set('list', playlistId);
+      }
       if (window.location && /^https?:$/.test(window.location.protocol) && window.location.origin && window.location.origin !== 'null') {
         params.set('origin', window.location.origin);
         params.set('widget_referrer', window.location.href);
       }
-      return `https://www.youtube.com/embed/${videoId}?${params.toString()}`;
+      const basePath = playlistId && !videoId ? 'videoseries' : videoId;
+      return `https://www.youtube.com/embed/${basePath}?${params.toString()}`;
     }
 
     function showYtError(code) {
@@ -845,7 +906,7 @@
       banner.classList.remove('flex');
     }
 
-    function mountYouTubePlayer(videoId, autoplay) {
+    function mountYouTubePlayer(videoId, autoplay, playlistId) {
       el('ytStage').classList.remove('hidden');
       el('audioStage').classList.add('hidden');
       el('localVideoEl').classList.add('hidden');
@@ -853,13 +914,19 @@
 
       if (ytPlayer && typeof ytPlayer.loadVideoById === 'function') {
         ytPlayer.setVolume(state.muted ? 0 : state.volume);
-        if (autoplay) ytPlayer.loadVideoById(videoId);
-        else ytPlayer.cueVideoById(videoId);
-        return;
+        if (playlistId && typeof ytPlayer.loadPlaylist === 'function') {
+          ytPlayer.loadPlaylist({ list: playlistId, listType: 'playlist', index: 0 });
+          return;
+        }
+        if (videoId) {
+          if (autoplay) ytPlayer.loadVideoById(videoId);
+          else ytPlayer.cueVideoById(videoId);
+          return;
+        }
       }
 
       // Create iframe explicitly WITH referrerpolicy="strict-origin-when-cross-origin" to prevent YouTube Error 153
-      const embedUrl = buildYouTubeEmbedUrl(videoId, autoplay);
+      const embedUrl = buildYouTubeEmbedUrl(videoId, autoplay, playlistId);
       el('ytPlayerMount').innerHTML = `<iframe id="ytIframeEl" class="w-full h-full" src="${embedUrl}" title="Duy Nhất Pro YouTube Player" frameborder="0" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>`;
 
       if (!ytReady || !window.YT || !window.YT.Player) {
@@ -1055,13 +1122,16 @@
       el('barTrackMeta').textContent = track.artist || 'Duy Nhất Pro';
       el('ssTrackTitle').textContent = track.title;
 
-      const badgeMap = { yt: 'YT', radio: 'FM', localAudio: 'MP3', localVideo: 'MP4', hlsVideo: 'TV', ambient: 'OFFLINE' };
+      const badgeMap = { yt: 'YT', ytPlaylist: 'YTM', radio: 'FM', localAudio: 'MP3', localVideo: 'MP4', hlsVideo: 'TV', ambient: 'OFFLINE' };
       el('barSourceBadge').textContent = badgeMap[track.type] || 'PRO';
       updateLikeCurrentButton();
       updateMediaSession(track);
 
       if (track.type === 'yt') {
-        mountYouTubePlayer(track.id, true);
+        mountYouTubePlayer(track.id, true, null);
+        setPlayingUI(true);
+      } else if (track.type === 'ytPlaylist') {
+        mountYouTubePlayer(null, true, track.playlistId);
         setPlayingUI(true);
       } else if (track.type === 'radio') {
         el('ytStage').classList.add('hidden');
@@ -1163,7 +1233,7 @@
       const t = state.currentTrack;
       if (!t) return;
 
-      if (t.type === 'yt') {
+      if (t.type === 'yt' || t.type === 'ytPlaylist') {
         if (ytPlayer && typeof ytPlayer.getPlayerState === 'function') {
           const st = ytPlayer.getPlayerState();
           if (st === YT.PlayerState.PLAYING) {
@@ -1216,6 +1286,10 @@
     }
 
     function playNext() {
+      if (state.currentTrack && state.currentTrack.type === 'ytPlaylist' && ytPlayer && typeof ytPlayer.nextVideo === 'function') {
+        ytPlayer.nextVideo();
+        return;
+      }
       const q = state.currentQueue;
       if (!q || !q.length) return;
       if (state.shuffle && q.length > 1) {
@@ -1235,6 +1309,10 @@
     }
 
     function playPrev() {
+      if (state.currentTrack && state.currentTrack.type === 'ytPlaylist' && ytPlayer && typeof ytPlayer.previousVideo === 'function') {
+        ytPlayer.previousVideo();
+        return;
+      }
       const q = state.currentQueue;
       if (!q || !q.length) return;
       const idx = q.findIndex(x => x.id === (state.currentTrack && state.currentTrack.id));
@@ -1580,6 +1658,61 @@
       });
     }
 
+    function renderYtMusic() {
+      const list = el('ytMusicList');
+      list.innerHTML = '';
+      const allYtm = [...state.customYtMusic, ...YOUTUBE_MUSIC_ITEMS];
+      const filtered = allYtm.filter(item => {
+        if (state.ytmFilter === 'all') return true;
+        if (state.ytmFilter === 'Đã lưu') return !!item.isCustom;
+        return item.category === state.ytmFilter;
+      });
+
+      if (!filtered.length) {
+        list.innerHTML = `<div class="col-span-full surface-card rounded-xl p-6 text-center text-xs text-[var(--text-muted)]">Chưa có danh sách nào trong mục này. Hãy dán link <strong>music.youtube.com</strong> vào ô phía trên để phát và lưu lại!</div>`;
+        return;
+      }
+
+      filtered.forEach(item => {
+        const isActive = state.currentTrack && state.currentTrack.id === item.id;
+        const isLiked = state.favorites.includes(item.id);
+        const card = document.createElement('div');
+        card.className = `track-row rounded-xl p-3.5 flex items-center justify-between gap-3 cursor-pointer ${isActive ? 'is-active' : ''}`;
+        card.innerHTML = `
+          <div class="flex items-center gap-3 min-w-0 flex-1">
+            <div class="w-10 h-10 rounded-xl flex items-center justify-center shrink-0 ${isActive ? 'bg-emerald-600 text-white' : 'bg-rose-50 text-rose-600 dark:bg-rose-950/50 dark:text-rose-300'}">
+              ${item.type === 'ytPlaylist' ? '🎧' : '🎵'}
+            </div>
+            <div class="min-w-0">
+              <div class="font-bold text-sm truncate">${escapeHtml(item.title)}</div>
+              <div class="text-xs text-[var(--text-muted)] truncate">${escapeHtml(item.artist)}</div>
+            </div>
+          </div>
+          <div class="flex items-center gap-1.5 shrink-0">
+            ${item.isCustom ? `<button class="ytm-del w-8 h-8 rounded-lg subtle-bg hover:border-rose-400 text-rose-500 flex items-center justify-center text-xs" title="Xóa">✕</button>` : ''}
+            <button class="ytm-like w-8 h-8 rounded-lg subtle-bg hover:border-rose-400 flex items-center justify-center text-xs" title="Yêu thích">${isLiked ? '❤️' : '♡'}</button>
+          </div>
+        `;
+        card.addEventListener('click', (e) => {
+          if (e.target.closest('.ytm-like')) {
+            e.stopPropagation();
+            toggleFavorite(item.id);
+            return;
+          }
+          if (e.target.closest('.ytm-del')) {
+            e.stopPropagation();
+            state.customYtMusic = state.customYtMusic.filter(x => x.id !== item.id);
+            saveStore('customYtMusic', state.customYtMusic);
+            showToast('Đã xóa khỏi YouTube Music');
+            renderYtMusic();
+            return;
+          }
+          playTrack(item, filtered);
+        });
+        list.appendChild(card);
+      });
+    }
+
     function renderRadio() {
       const list = el('radioList');
       list.innerHTML = '';
@@ -1621,6 +1754,7 @@
 
     function renderAllLists() {
       renderYoutubeTracks();
+      renderYtMusic();
       renderFavorites();
       renderPlaylists();
       renderLocalAndAmbient();
@@ -1648,6 +1782,7 @@
       });
       // Toggle panels
       el('panelYoutube').classList.toggle('hidden', cat !== 'youtube');
+      el('panelYtMusic').classList.toggle('hidden', cat !== 'ytmusic');
       el('panelRadio').classList.toggle('hidden', cat !== 'radio');
       el('panelMovies').classList.toggle('hidden', cat !== 'movies');
       el('panelTv').classList.toggle('hidden', cat !== 'tv');
@@ -1962,6 +2097,70 @@
       e.preventDefault();
       dz.classList.remove('bg-[var(--bg-active)]');
       handleLocalFiles(e.dataTransfer.files);
+    });
+
+    // YouTube Music Form & Filter Chips
+    el('ytMusicForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const rawUrl = el('ytMusicUrlInput').value.trim();
+      const customName = el('ytMusicNameInput').value.trim();
+      if (!rawUrl) return;
+
+      const plId = extractYoutubePlaylistId(rawUrl);
+      const vidId = extractYoutubeId(rawUrl);
+
+      if (plId && (!vidId || rawUrl.includes('playlist?list='))) {
+        const item = {
+          id: plId,
+          playlistId: plId,
+          title: customName || ('YouTube Music Playlist (' + plId.slice(0, 10) + '...)'),
+          artist: 'YouTube Music · Đã lưu của bạn',
+          category: 'Đã lưu',
+          isCustom: true,
+          type: 'ytPlaylist'
+        };
+        state.customYtMusic = [item, ...state.customYtMusic.filter(x => x.id !== item.id)];
+        saveStore('customYtMusic', state.customYtMusic);
+        el('ytMusicNameInput').value = '';
+        el('ytMusicUrlInput').value = '';
+        renderYtMusic();
+        playTrack(item, [...state.customYtMusic, ...YOUTUBE_MUSIC_ITEMS]);
+        showToast('Đang phát Playlist YouTube Music trực tiếp');
+        return;
+      }
+
+      if (vidId) {
+        const item = {
+          id: vidId,
+          title: customName || ('Bài hát YouTube Music (' + vidId + ')'),
+          artist: 'YouTube Music · Đã lưu của bạn',
+          category: 'Đã lưu',
+          isCustom: true,
+          type: 'yt'
+        };
+        state.customYtMusic = [item, ...state.customYtMusic.filter(x => x.id !== item.id)];
+        saveStore('customYtMusic', state.customYtMusic);
+        el('ytMusicNameInput').value = '';
+        el('ytMusicUrlInput').value = '';
+        renderYtMusic();
+        playTrack(item, [...state.customYtMusic, ...YOUTUBE_MUSIC_ITEMS]);
+        showToast('Đang phát bài hát YouTube Music trực tiếp');
+        return;
+      }
+
+      showToast('Link chưa đúng định dạng music.youtube.com hoặc youtube.com');
+    });
+
+    document.querySelectorAll('.ytm-chip').forEach(chip => {
+      chip.addEventListener('click', () => {
+        state.ytmFilter = chip.dataset.ytmCat;
+        document.querySelectorAll('.ytm-chip').forEach(c => {
+          const active = c.dataset.ytmCat === state.ytmFilter;
+          c.classList.toggle('pill-active', active);
+          c.classList.toggle('pill-idle', !active);
+        });
+        renderYtMusic();
+      });
     });
 
     // Custom Radio Stream
