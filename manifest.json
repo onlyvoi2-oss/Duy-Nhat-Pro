@@ -1,0 +1,10 @@
+{
+  "name": "Duy Nhất Pro — Trung Tâm Nhạc & Giải Trí",
+  "short_name": "Duy Nhất Pro",
+  "description": "Ứng dụng nghe nhạc YouTube, Radio VOV & FM, xem phim, Tivi và nhạc máy chạy độc lập.",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#edf7f5",
+  "theme_color": "#059669",
+  "lang": "vi"
+}

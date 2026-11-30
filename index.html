@@ -1,0 +1,2038 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
+    <meta name="theme-color" content="#059669" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-title" content="Duy Nhất Pro" />
+  <link rel="manifest" href="manifest.json" />
+  <title>Duy Nhất Pro — Trung Tâm Nhạc & Giải Trí Độc Lập</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://cdn.jsdelivr.net/npm/hls.js@1.5.15/dist/hls.min.js"></script>
+  <style>
+    :root {
+      --bg-page: #edf7f5;
+      --bg-surface: #ffffff;
+      --bg-subtle: #f4faf9;
+      --bg-active: #e6f7f1;
+      --border-soft: #dcebe8;
+      --border-active: #10b981;
+      --text-main: #0f172a;
+      --text-muted: #64748b;
+      --accent: #059669;
+      --accent-hover: #047857;
+      --accent-light: #10b981;
+    }
+    html.dark {
+      --bg-page: #091316;
+      --bg-surface: #101f24;
+      --bg-subtle: #15282e;
+      --bg-active: #0d332c;
+      --border-soft: #1d353c;
+      --border-active: #10b981;
+      --text-main: #f1f5f9;
+      --text-muted: #94a3b8;
+      --accent: #059669;
+      --accent-hover: #10b981;
+      --accent-light: #34d399;
+    }
+    * { box-sizing: border-box; }
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg-page);
+      color: var(--text-main);
+      margin: 0;
+      transition: background-color 0.25s ease, color 0.25s ease;
+    }
+    .surface-card {
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-soft);
+      transition: background-color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+    .subtle-bg {
+      background-color: var(--bg-subtle);
+      border: 1px solid var(--border-soft);
+    }
+    .track-row {
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-soft);
+      transition: all 0.18s ease;
+    }
+    .track-row:hover {
+      border-color: #6ee7b7;
+      transform: translateY(-1px);
+    }
+    .track-row.is-active {
+      background-color: var(--bg-active);
+      border-color: var(--border-active);
+      box-shadow: 0 0 0 1px rgba(16, 185, 129, 0.25);
+    }
+    .pill-active {
+      background: linear-gradient(135deg, #059669, #0d9488);
+      color: #ffffff !important;
+      border-color: transparent !important;
+      box-shadow: 0 4px 12px rgba(5, 150, 105, 0.28);
+    }
+    .pill-idle {
+      background-color: var(--bg-surface);
+      color: var(--text-main);
+      border: 1px solid var(--border-soft);
+    }
+    .pill-idle:hover {
+      border-color: #10b981;
+      color: #059669;
+    }
+    html.dark .pill-idle:hover {
+      color: #34d399;
+    }
+    .sidebar-item {
+      color: var(--text-muted);
+      transition: all 0.15s ease;
+    }
+    .sidebar-item:hover {
+      background-color: var(--bg-subtle);
+      color: var(--text-main);
+    }
+    .sidebar-item.active {
+      background-color: var(--bg-active);
+      color: #059669;
+      font-weight: 600;
+      border: 1px solid rgba(16, 185, 129, 0.35);
+    }
+    html.dark .sidebar-item.active {
+      color: #34d399;
+    }
+    input[type="range"] {
+      accent-color: #059669;
+    }
+    /* Custom scrollbar */
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: rgba(100, 116, 139, 0.28); border-radius: 9999px; }
+    ::-webkit-scrollbar-thumb:hover { background: rgba(16, 185, 129, 0.5); }
+
+    @keyframes pulseDot {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.45; transform: scale(0.85); }
+    }
+    .live-dot { animation: pulseDot 1.8s infinite; }
+
+    @keyframes eqBar {
+      0%, 100% { height: 22%; }
+      50% { height: 95%; }
+    }
+    .eq-bar-1 { animation: eqBar 0.7s ease-in-out infinite; }
+    .eq-bar-2 { animation: eqBar 0.55s ease-in-out 0.15s infinite; }
+    .eq-bar-3 { animation: eqBar 0.8s ease-in-out 0.3s infinite; }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col overflow-x-hidden">
+
+  <!-- Mobile Sidebar Backdrop -->
+  <div id="sidebarBackdrop" class="fixed inset-0 bg-slate-950/50 backdrop-blur-xs z-40 hidden lg:hidden"></div>
+
+  <div class="flex min-h-screen w-full">
+    <!-- Left Sidebar -->
+    <aside id="sidebar" class="fixed lg:sticky top-0 left-0 z-50 h-screen w-64 shrink-0 surface-card border-t-0 border-b-0 border-l-0 flex flex-col justify-between p-4 transform -translate-x-full lg:translate-x-0 transition-transform duration-200">
+      <div>
+        <!-- Brand Header -->
+        <div class="flex items-center justify-between mb-6 pb-4 border-b border-[var(--border-soft)]">
+          <div class="flex items-center gap-3 min-w-0">
+            <div class="w-10 h-10 rounded-full bg-gradient-to-br from-emerald-500 to-teal-600 flex items-center justify-center text-white shadow-md shrink-0">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M9 19V6l12-3v13M9 19c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zm12-3c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2z"/>
+              </svg>
+            </div>
+            <div class="min-w-0">
+              <div class="font-bold text-[15px] leading-tight truncate">Duy Nhất Pro</div>
+              <div class="flex items-center gap-1.5 mt-1">
+                <span class="text-[10px] font-bold px-1.5 py-0.5 rounded bg-emerald-100 text-emerald-700 dark:bg-emerald-900/50 dark:text-emerald-300">PRO</span>
+                <span class="text-[11px] text-[var(--text-muted)] truncate">Huế · Độc Lập</span>
+              </div>
+            </div>
+          </div>
+          <button id="closeSidebarBtn" class="lg:hidden p-1.5 rounded-lg text-[var(--text-muted)] hover:bg-[var(--bg-subtle)]" aria-label="Đóng menu">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+          </button>
+        </div>
+
+        <!-- Navigation Menu (Only Music & Entertainment) -->
+        <div class="text-[11px] font-bold uppercase tracking-wider text-[var(--text-muted)] px-2.5 mb-2">
+          Giải Trí & Âm Nhạc
+        </div>
+        <nav class="space-y-1.5" id="sidebarNav">
+          <button data-nav="youtube" class="sidebar-item active w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm text-left">
+            <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 19V6l12-3v13M9 19c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2z"/></svg>
+            <span>Nhạc & Giải Trí</span>
+          </button>
+          <button data-nav="radio" class="sidebar-item w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm text-left">
+            <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4.9 19.1C1 15.2 1 8.8 4.9 4.9M7.8 16.2c-2.3-2.3-2.3-6.1 0-8.5M16.2 7.8c2.3 2.3 2.3 6.1 0 8.5M19.1 4.9C23 8.8 23 15.1 19.1 19M12 12h.01"/></svg>
+            <span>Radio VOV & FM</span>
+          </button>
+          <button data-nav="movies" class="sidebar-item w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm text-left">
+            <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M7 4v16M17 4v16M3 8h4m10 0h4M3 12h18M3 16h4m10 0h4M4 20h16a1 1 0 001-1V5a1 1 0 00-1-1H4a1 1 0 00-1 1v14a1 1 0 001 1z"/></svg>
+            <span>Xem Phim & Hài</span>
+          </button>
+          <button data-nav="tv" class="sidebar-item w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm text-left">
+            <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
+            <span>Xem Tivi VTV</span>
+          </button>
+          <button data-nav="local" class="sidebar-item w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm text-left">
+            <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 7v10a2 2 0 002 2h14a2 2 0 002-2V9a2 2 0 00-2-2h-6l-2-2H5a2 2 0 00-2 2z"/></svg>
+            <span>Nhạc & Video Máy</span>
+          </button>
+        </nav>
+
+        <!-- Standalone Status Card -->
+        <div class="mt-6 p-3 rounded-xl subtle-bg text-xs">
+          <div class="flex items-center gap-2 font-semibold text-emerald-600 dark:text-emerald-400 mb-1">
+            <span class="w-2 h-2 rounded-full bg-emerald-500 live-dot"></span>
+            Chạy Độc Lập 100%
+          </div>
+          <p class="text-[var(--text-muted)] leading-relaxed">
+            Phát trực tiếp trong ứng dụng, không qua cầu nối hay chuyển hướng sang trang web khác.
+          </p>
+        </div>
+      </div>
+
+      <!-- Sidebar Footer Actions -->
+      <div class="space-y-2 pt-4 border-t border-[var(--border-soft)]">
+        <button id="sidebarScreensaverBtn" class="w-full flex items-center justify-center gap-2 px-3 py-2.5 rounded-xl subtle-bg hover:border-emerald-500 text-xs font-semibold transition">
+          <svg class="w-4 h-4 text-emerald-600 dark:text-emerald-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+          <span>Màn Hình Chờ</span>
+        </button>
+        <button id="sidebarThemeBtn" class="w-full flex items-center justify-center gap-2 px-3 py-2.5 rounded-xl subtle-bg hover:border-emerald-500 text-xs font-semibold transition">
+          <svg id="sidebarThemeIcon" class="w-4 h-4 text-amber-500" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/></svg>
+          <span id="sidebarThemeLabel">Chế Độ Đêm</span>
+        </button>
+      </div>
+    </aside>
+
+    <!-- Right Main Wrapper -->
+    <div class="flex-1 flex flex-col min-w-0">
+      <!-- Top Header -->
+      <header class="sticky top-0 z-30 surface-card border-t-0 border-l-0 border-r-0 px-4 sm:px-6 py-3 flex items-center justify-between gap-3">
+        <div class="flex items-center gap-3 min-w-0">
+          <button id="openSidebarBtn" class="lg:hidden p-2 rounded-xl subtle-bg text-[var(--text-main)]" aria-label="Mở menu">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/></svg>
+          </button>
+          <div class="min-w-0">
+            <h1 class="font-bold text-base sm:text-lg leading-tight truncate">Duy Nhất Pro</h1>
+            <div class="flex items-center gap-1.5 text-xs text-[var(--text-muted)]">
+              <span class="w-2 h-2 rounded-full bg-emerald-500 live-dot shrink-0"></span>
+              <span class="truncate">Trực tuyến · Độc lập · <span id="headerClock" class="font-medium tabular-nums">--:--:--</span></span>
+            </div>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-2 shrink-0">
+          <button id="headerMuteBtn" class="p-2 rounded-xl subtle-bg hover:border-emerald-500 transition" title="Tắt / Bật tiếng">
+            <svg id="headerMuteIcon" class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15.536 8.464a5 5 0 010 7.072m2.828-9.9a9 9 0 010 12.728M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15z"/></svg>
+          </button>
+          <button id="headerScreensaverBtn" class="p-2 rounded-xl subtle-bg hover:border-emerald-500 transition" title="Màn hình chờ">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
+          </button>
+          <button id="headerThemeBtn" class="p-2 rounded-xl subtle-bg hover:border-emerald-500 transition" title="Đổi giao diện Sáng / Tối">
+            <svg class="w-4 h-4 text-amber-500" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"/></svg>
+          </button>
+        </div>
+      </header>
+
+      <!-- Main Content Container -->
+      <main class="flex-1 w-full max-w-5xl mx-auto px-4 sm:px-6 py-5 space-y-4">
+
+        <!-- 1. Unified Media Player Card -->
+        <section class="max-w-3xl mx-auto surface-card rounded-2xl overflow-hidden shadow-sm">
+          <!-- 16:9 Stage -->
+          <div class="relative w-full aspect-video bg-slate-950 flex items-center justify-center overflow-hidden">
+            <!-- YouTube Stage -->
+            <div id="ytStage" class="w-full h-full hidden relative">
+              <div id="ytPlayerMount" class="w-full h-full"></div>
+              <div id="ytErrorBanner" class="hidden absolute inset-0 z-20 bg-slate-950/92 backdrop-blur-sm flex-col items-center justify-center p-5 text-center space-y-3">
+                <div class="px-3 py-1 rounded-full bg-amber-500/20 text-amber-300 border border-amber-500/40 text-[11px] font-bold">
+                  Thông báo trình phát YouTube
+                </div>
+                <div id="ytErrorTitle" class="text-white font-bold text-sm sm:text-base max-w-md">
+                  YouTube yêu cầu tên miền HTTPS (hoặc localhost) để phát video nhúng (Lỗi 153)
+                </div>
+                <p id="ytErrorDesc" class="text-slate-300 text-xs max-w-md leading-relaxed">
+                  Ứng dụng đã cấu hình chuẩn Referrer-Policy để chống lỗi 153 khi chạy trên web (Cloudflare Pages, GitHub Pages, localhost). Nếu bạn đang mở trực tiếp từ khung xem thử hoặc tệp file:// trên máy, YouTube sẽ chặn mã nhận diện nguồn phát.
+                </p>
+                <div class="flex flex-wrap items-center justify-center gap-2 pt-1">
+                  <button id="ytErrRetryBtn" class="px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-semibold transition">Thử tải lại</button>
+                  <button id="ytErrNextBtn" class="px-3.5 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-white text-xs font-semibold transition">Chuyển bài khác</button>
+                  <button id="ytErrRadioBtn" class="px-3.5 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-emerald-300 text-xs font-semibold transition">Nghe Radio VOV / Nhạc Máy</button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Local Video Stage -->
+            <video id="localVideoEl" class="w-full h-full object-contain hidden" controls playsinline></video>
+
+            <!-- Audio / Radio / Visualizer Stage -->
+            <div id="audioStage" class="w-full h-full flex flex-col items-center justify-center relative p-6 text-center bg-gradient-to-br from-slate-950 via-emerald-950/60 to-slate-950">
+              <canvas id="visualizerCanvas" class="absolute inset-0 w-full h-full opacity-80 pointer-events-none"></canvas>
+              <div class="relative z-10 flex flex-col items-center max-w-md">
+                <div id="stageBadge" class="px-3 py-1 rounded-full text-[11px] font-bold uppercase tracking-wider bg-emerald-500/20 text-emerald-300 border border-emerald-500/40 mb-3">
+                  Duy Nhất Pro Player
+                </div>
+                <div id="stageTitle" class="text-white font-bold text-lg sm:text-xl leading-snug mb-1">
+                  Chọn bài hát, kênh Radio hoặc nhạc máy để phát
+                </div>
+                <div id="stageSubtitle" class="text-slate-300 text-xs sm:text-sm mb-4">
+                  Phát trực tiếp trong ứng dụng · Hỗ trợ chạy nền & hẹn giờ tắt
+                </div>
+                <button id="stageQuickPlayBtn" class="px-5 py-2.5 rounded-full bg-emerald-600 hover:bg-emerald-500 text-white text-xs sm:text-sm font-semibold shadow-lg flex items-center gap-2 transition mb-3">
+                  <span>▶</span><span>Phát ngay bài đang chọn</span>
+                </button>
+                <div id="stageStatusPill" class="hidden items-center gap-2 px-3 py-1 rounded-full bg-white/10 text-emerald-300 text-xs font-medium backdrop-blur-sm">
+                  <span class="w-2 h-2 rounded-full bg-emerald-400 live-dot"></span>
+                  <span id="stageStatusText">Đang kết nối...</span>
+                </div>
+                <!-- Audio progress bar for local MP3 -->
+                <div id="audioSeekWrap" class="hidden w-full max-w-sm mt-4 space-y-1">
+                  <input id="audioSeekRange" type="range" min="0" max="100" value="0" class="w-full h-1.5 rounded-lg cursor-pointer" />
+                  <div class="flex justify-between text-[11px] text-slate-300 tabular-nums">
+                    <span id="audioCurTime">0:00</span>
+                    <span id="audioDurTime">0:00</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Hidden HTML5 Audio element for Radio & Local MP3 -->
+          <audio id="audioEl" crossorigin="anonymous" playsinline></audio>
+
+          <!-- Player Mini Control Bar (Matching screenshot) -->
+          <div class="px-4 py-2.5 flex flex-wrap items-center justify-between gap-3 border-t border-[var(--border-soft)]">
+            <div class="flex items-center gap-2.5 min-w-0 flex-1">
+              <div id="nowPlayingEq" class="hidden items-end gap-0.5 h-3.5 shrink-0">
+                <span class="w-1 bg-emerald-500 rounded-full eq-bar-1"></span>
+                <span class="w-1 bg-emerald-500 rounded-full eq-bar-2"></span>
+                <span class="w-1 bg-emerald-500 rounded-full eq-bar-3"></span>
+              </div>
+              <div class="min-w-0">
+                <div id="barTrackTitle" class="font-semibold text-sm truncate">Bên Bến Sông Buồn - Ngọc Hân | MV OFFICIAL</div>
+                <div id="barTrackMeta" class="text-[11px] text-[var(--text-muted)] truncate">Ngọc Hân Official · Nhấn phát để nghe ngay</div>
+              </div>
+            </div>
+
+            <div class="flex items-center gap-1.5 shrink-0">
+              <button id="btnPrev" class="w-8 h-8 rounded-lg subtle-bg hover:border-emerald-500 flex items-center justify-center transition" title="Bài trước">
+                <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M6 6h2v12H6zm3.5 6l8.5 6V6z"/></svg>
+              </button>
+              <button id="btnPlayPause" class="w-10 h-8 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white flex items-center justify-center shadow-sm transition" title="Phát / Tạm dừng">
+                <svg id="playPauseIcon" class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+              </button>
+              <button id="btnNext" class="w-8 h-8 rounded-lg subtle-bg hover:border-emerald-500 flex items-center justify-center transition" title="Bài tiếp theo">
+                <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M6 18l8.5-6L6 6v12zM16 6v12h2V6h-2z"/></svg>
+              </button>
+              <span id="barSourceBadge" class="ml-1 px-2 py-1 rounded-md text-[11px] font-bold bg-emerald-100 text-emerald-700 dark:bg-emerald-900/50 dark:text-emerald-300">YT</span>
+            </div>
+          </div>
+        </section>
+
+        <!-- 2. Section Title Row + Quick Favorite / Stop -->
+        <section class="flex flex-wrap items-center justify-between gap-3 pt-1">
+          <div>
+            <h2 class="text-base sm:text-lg font-bold flex items-center gap-2">
+              <span class="text-emerald-600 dark:text-emerald-400">♫</span>
+              <span>Trung Tâm Nhạc & Giải Trí</span>
+            </h2>
+            <p class="text-xs text-[var(--text-muted)]">
+              Nhạc YouTube chạy nền · Radio VOV/FM · Xem Phim, Tivi & Nhạc Máy Độc Lập
+            </p>
+          </div>
+          <div class="flex items-center gap-2">
+            <button id="btnLikeCurrent" class="px-3 py-1.5 rounded-xl surface-card hover:border-emerald-500 text-xs font-semibold flex items-center gap-1.5 transition">
+              <span id="likeCurrentHeart">♡</span>
+              <span>Thích</span>
+            </button>
+            <button id="btnStopAll" class="px-3 py-1.5 rounded-xl bg-rose-50 text-rose-600 border border-rose-200 hover:bg-rose-100 dark:bg-rose-950/40 dark:text-rose-300 dark:border-rose-800/60 text-xs font-semibold transition">
+              Dừng phát
+            </button>
+          </div>
+        </section>
+
+        <!-- 3. Four Main Category Tabs (Exact screenshot layout) -->
+        <section class="grid grid-cols-2 sm:grid-cols-4 gap-2.5" id="mainCategoryTabs">
+          <button data-cat="youtube" class="cat-tab pill-active px-3 py-2.5 rounded-xl text-xs sm:text-sm font-semibold flex items-center justify-center gap-2 transition">
+            <span>🎵</span><span>Nhạc YouTube</span>
+          </button>
+          <button data-cat="radio" class="cat-tab pill-idle px-3 py-2.5 rounded-xl text-xs sm:text-sm font-semibold flex items-center justify-center gap-2 transition">
+            <span>📻</span><span>Radio VOV & FM</span>
+          </button>
+          <button data-cat="movies" class="cat-tab pill-idle px-3 py-2.5 rounded-xl text-xs sm:text-sm font-semibold flex items-center justify-center gap-2 transition">
+            <span>🎬</span><span>Xem Phim & Giải Trí</span>
+          </button>
+          <button data-cat="tv" class="cat-tab pill-idle px-3 py-2.5 rounded-xl text-xs sm:text-sm font-semibold flex items-center justify-center gap-2 transition">
+            <span>📺</span><span>Xem Tivi VTV</span>
+          </button>
+        </section>
+
+        <!-- 4. Playback Options & Sleep Timer Card (Exact screenshot layout) -->
+        <section class="surface-card rounded-2xl p-3.5 space-y-3">
+          <!-- Row 1: Toggles + Volume -->
+          <div class="flex flex-wrap items-center justify-between gap-2.5">
+            <div class="flex flex-wrap items-center gap-2">
+              <button id="btnBgPlay" class="px-3 py-1.5 rounded-xl text-xs font-semibold flex items-center gap-1.5 pill-active transition">
+                <span>📱</span>
+                <span id="bgPlayLabel">Chạy nền thoát app: BẬT</span>
+              </button>
+              <button id="btnRepeat" class="px-3 py-1.5 rounded-xl text-xs font-semibold flex items-center gap-1.5 pill-idle transition">
+                <span>🔁</span>
+                <span id="repeatLabel">Lặp bài</span>
+              </button>
+              <button id="btnShuffle" class="px-3 py-1.5 rounded-xl text-xs font-semibold flex items-center gap-1.5 pill-idle transition">
+                <span>🔀</span>
+                <span>Trộn</span>
+              </button>
+              <button id="btnWakeLock" class="px-3 py-1.5 rounded-xl text-xs font-semibold flex items-center gap-1.5 pill-idle transition">
+                <span>🔋</span>
+                <span id="wakeLockLabel">Giữ màn hình</span>
+              </button>
+            </div>
+
+            <div class="flex items-center gap-2 ml-auto">
+              <span class="text-xs text-[var(--text-muted)]">🔊</span>
+              <span id="volumeText" class="text-xs font-bold tabular-nums w-8 text-right">85%</span>
+              <input id="volumeSlider" type="range" min="0" max="100" value="85" class="w-24 sm:w-28 h-1.5 rounded-lg cursor-pointer" />
+            </div>
+          </div>
+
+          <!-- Row 2: Sleep Timer -->
+          <div class="pt-2.5 border-t border-[var(--border-soft)] flex flex-wrap items-center justify-between gap-2">
+            <div class="flex items-center gap-2 text-xs text-[var(--text-muted)]">
+              <span>⏱</span>
+              <span id="sleepTimerStatus">Hẹn giờ tắt nhạc: Đang tắt</span>
+            </div>
+            <div class="flex items-center gap-1.5">
+              <button data-sleep="15" class="sleep-btn px-2.5 py-1 rounded-lg subtle-bg hover:border-emerald-500 text-xs font-semibold transition">15p</button>
+              <button data-sleep="30" class="sleep-btn px-2.5 py-1 rounded-lg subtle-bg hover:border-emerald-500 text-xs font-semibold transition">30p</button>
+              <button data-sleep="60" class="sleep-btn px-2.5 py-1 rounded-lg subtle-bg hover:border-emerald-500 text-xs font-semibold transition">60p</button>
+              <button data-sleep="0" class="sleep-btn px-2.5 py-1 rounded-lg subtle-bg hover:border-rose-400 text-xs font-semibold text-rose-600 dark:text-rose-400 transition">Hủy</button>
+            </div>
+          </div>
+        </section>
+
+        <!-- 5. Dynamic Category Workspace -->
+
+        <!-- PANEL A: NHẠC YOUTUBE (with Tìm, Thích, Playlist, Nhạc Máy) -->
+        <section id="panelYoutube" class="space-y-3.5">
+          <!-- Sub-tabs -->
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-2" id="ytSubTabs">
+            <button data-sub="search" class="sub-tab pill-active px-3 py-2 rounded-xl text-xs font-semibold flex items-center justify-center gap-1.5 transition">
+              <span>🔍</span><span>Tìm</span>
+            </button>
+            <button data-sub="favorites" class="sub-tab pill-idle px-3 py-2 rounded-xl text-xs font-semibold flex items-center justify-center gap-1.5 transition">
+              <span>❤️</span><span>Thích (<span id="favCountBadge">2</span>)</span>
+            </button>
+            <button data-sub="playlists" class="sub-tab pill-idle px-3 py-2 rounded-xl text-xs font-semibold flex items-center justify-center gap-1.5 transition">
+              <span>📁</span><span>Playlist</span>
+            </button>
+            <button data-sub="local" class="sub-tab pill-idle px-3 py-2 rounded-xl text-xs font-semibold flex items-center justify-center gap-1.5 transition">
+              <span>📂</span><span>Nhạc Máy</span>
+            </button>
+          </div>
+
+          <!-- Sub-view: Tìm -->
+          <div id="subViewSearch" class="space-y-3">
+            <form id="searchForm" class="flex gap-2">
+              <input id="searchInput" type="text" placeholder="Tìm bài hát, ca sĩ hoặc dán link YouTube (https://youtu.be/...) để phát ngay..." class="flex-1 min-w-0 px-4 py-2.5 rounded-xl surface-card text-sm focus:outline-none focus:border-emerald-500" />
+              <button type="submit" class="px-5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-semibold shadow-sm shrink-0 transition">
+                Tìm
+              </button>
+            </form>
+
+            <!-- Quick Genre Chips -->
+            <div class="flex flex-wrap items-center gap-2" id="genreChips">
+              <button data-genre="Bolero Lệ Quyên" class="genre-chip px-3 py-1.5 rounded-full text-xs font-medium pill-idle transition">Bolero Lệ Quyên</button>
+              <button data-genre="Nhạc Trẻ Remix" class="genre-chip px-3 py-1.5 rounded-full text-xs font-medium pill-idle transition">Nhạc Trẻ Remix</button>
+              <button data-genre="Nhạc Trịnh Huế" class="genre-chip px-3 py-1.5 rounded-full text-xs font-medium pill-idle transition">Nhạc Trịnh Huế</button>
+              <button data-genre="Acoustic Quán Cafe" class="genre-chip px-3 py-1.5 rounded-full text-xs font-medium pill-idle transition">Acoustic Quán Cafe</button>
+              <button data-genre="Lofi Chill" class="genre-chip px-3 py-1.5 rounded-full text-xs font-medium pill-idle transition">Lofi Chill</button>
+            </div>
+
+            <!-- Results Header -->
+            <div class="flex items-center justify-between pt-1">
+              <span id="resultsHeading" class="text-xs font-bold uppercase tracking-wider text-[var(--text-muted)]">KẾT QUẢ TÌM KIẾM</span>
+              <button id="btnShowRecommended" class="text-xs font-semibold text-emerald-600 dark:text-emerald-400 hover:underline">Xem đề xuất</button>
+            </div>
+
+            <!-- Track List -->
+            <div id="youtubeTrackList" class="space-y-2"></div>
+          </div>
+
+          <!-- Sub-view: Thích -->
+          <div id="subViewFavorites" class="hidden space-y-3">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-bold uppercase tracking-wider text-[var(--text-muted)]">DANH SÁCH YÊU THÍCH</span>
+              <button id="btnPlayAllFavs" class="px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold transition">Phát tất cả</button>
+            </div>
+            <div id="favoritesList" class="space-y-2"></div>
+          </div>
+
+          <!-- Sub-view: Playlist -->
+          <div id="subViewPlaylists" class="hidden space-y-3">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-bold uppercase tracking-wider text-[var(--text-muted)]">PLAYLIST CỦA BẠN</span>
+              <button id="btnOpenNewPlaylist" class="px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold transition">+ Tạo Playlist mới</button>
+            </div>
+            <div id="playlistsContainer" class="space-y-3"></div>
+          </div>
+
+          <!-- Sub-view: Nhạc Máy & Thư Giãn Offline -->
+          <div id="subViewLocal" class="hidden space-y-4">
+            <!-- File Dropzone -->
+            <div id="localDropzone" class="surface-card rounded-2xl p-6 border-2 border-dashed border-emerald-400/60 text-center space-y-2.5 cursor-pointer hover:bg-[var(--bg-active)] transition">
+              <div class="text-2xl">📂</div>
+              <div class="font-semibold text-sm">Chọn hoặc kéo thả file Nhạc / Video từ máy</div>
+              <p class="text-xs text-[var(--text-muted)]">Hỗ trợ MP3, WAV, M4A, OGG, MP4, WebM — phát 100% ngoại tuyến, không tải lên máy chủ.</p>
+              <div>
+                <label class="inline-block px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold cursor-pointer transition">
+                  Chọn tệp từ thiết bị
+                  <input id="localFileInput" type="file" accept="audio/*,video/*" multiple class="hidden" />
+                </label>
+              </div>
+            </div>
+
+            <!-- Local Files List -->
+            <div class="space-y-2">
+              <div class="text-xs font-bold uppercase tracking-wider text-[var(--text-muted)]">TỆP TRÊN MÁY ĐÃ THÊM (<span id="localCountBadge">0</span>)</div>
+              <div id="localFilesList" class="space-y-2"></div>
+            </div>
+
+            <!-- Built-in 100% Offline Ambient Soundscapes -->
+            <div class="space-y-2 pt-2 border-t border-[var(--border-soft)]">
+              <div class="text-xs font-bold uppercase tracking-wider text-[var(--text-muted)]">ÂM THANH THƯ GIÃN TÍCH HỢP (KHÔNG CẦN MẠNG)</div>
+              <div id="ambientList" class="grid grid-cols-1 sm:grid-cols-3 gap-2.5"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- PANEL B: RADIO VOV & FM -->
+        <section id="panelRadio" class="hidden space-y-3.5">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <h3 class="text-sm font-bold">Đài Phát Thanh VOV & FM Trực Tiếp</h3>
+              <p class="text-xs text-[var(--text-muted)]">Phát trực tiếp luồng HLS (.m3u8) / âm thanh ngay trong ứng dụng, không qua web trung gian.</p>
+            </div>
+          </div>
+
+          <!-- Add custom stream URL -->
+          <form id="customRadioForm" class="flex flex-wrap sm:flex-nowrap gap-2">
+            <input id="customRadioName" type="text" placeholder="Tên kênh (VD: FM Huế)" class="w-full sm:w-44 px-3 py-2 rounded-xl surface-card text-xs focus:outline-none focus:border-emerald-500" />
+            <input id="customRadioUrl" type="url" placeholder="Dán link luồng .m3u8 hoặc .mp3 trực tiếp..." class="flex-1 min-w-0 px-3 py-2 rounded-xl surface-card text-xs focus:outline-none focus:border-emerald-500" />
+            <button type="submit" class="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold shrink-0 transition">+ Thêm kênh</button>
+          </form>
+
+          <div id="radioList" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5"></div>
+        </section>
+
+        <!-- PANEL C: XEM PHIM & GIẢI TRÍ -->
+        <section id="panelMovies" class="hidden space-y-3.5">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <h3 class="text-sm font-bold">Phim Ngắn, Hài Kịch & Giải Trí</h3>
+              <p class="text-xs text-[var(--text-muted)]">Xem trực tiếp trên trình phát của Duy Nhất Pro hoặc mở video MP4 có sẵn trên máy.</p>
+            </div>
+            <label class="px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold cursor-pointer transition">
+              + Mở phim từ máy (.mp4)
+              <input id="movieLocalInput" type="file" accept="video/*" class="hidden" />
+            </label>
+          </div>
+          <div id="moviesList" class="space-y-2"></div>
+        </section>
+
+        <!-- PANEL D: XEM TIVI VTV -->
+        <section id="panelTv" class="hidden space-y-3.5">
+          <div>
+            <h3 class="text-sm font-bold">Bản Tin Thời Sự & Kênh Tivi VTV</h3>
+            <p class="text-xs text-[var(--text-muted)]">Xem các bản tin VTV24 mới nhất hoặc dán luồng IPTV (.m3u8) để xem trực tiếp tại đây.</p>
+          </div>
+
+          <form id="customTvForm" class="flex flex-wrap sm:flex-nowrap gap-2">
+            <input id="customTvUrl" type="url" placeholder="Dán link IPTV .m3u8 hoặc link YouTube Live VTV để phát trực tiếp..." class="flex-1 min-w-0 px-3 py-2 rounded-xl surface-card text-xs focus:outline-none focus:border-emerald-500" />
+            <button type="submit" class="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold shrink-0 transition">Phát ngay</button>
+          </form>
+
+          <div id="tvList" class="space-y-2"></div>
+        </section>
+
+      </main>
+    </div>
+  </div>
+
+  <!-- Fullscreen Screensaver Overlay ("Màn Hình Chờ") -->
+  <div id="screensaverOverlay" class="fixed inset-0 z-50 bg-slate-950 text-white hidden flex-col items-center justify-center p-6 text-center select-none">
+    <div class="absolute top-5 right-5">
+      <button id="exitScreensaverBtn" class="px-4 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-xs font-semibold transition">Thoát màn hình chờ (Esc)</button>
+    </div>
+    <div class="text-emerald-400 text-xs font-bold uppercase tracking-[0.25em] mb-3">DUY NHẤT PRO · MÀN HÌNH CHỜ</div>
+    <div id="ssClock" class="text-6xl sm:text-8xl font-extrabold tabular-nums tracking-tight mb-2">00:00</div>
+    <div id="ssDate" class="text-slate-400 text-sm sm:text-base mb-10">--</div>
+    <div class="max-w-md w-full p-4 rounded-2xl bg-white/5 border border-white/10 backdrop-blur-md space-y-3">
+      <div class="text-xs text-emerald-400 font-semibold uppercase tracking-wider">Đang phát</div>
+      <div id="ssTrackTitle" class="font-bold text-base truncate">Chưa có bài nào đang phát</div>
+      <div class="flex items-center justify-center gap-3 pt-1">
+        <button id="ssPrev" class="w-10 h-10 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center transition">⏮</button>
+        <button id="ssPlayPause" class="w-12 h-12 rounded-full bg-emerald-600 hover:bg-emerald-500 flex items-center justify-center text-lg shadow-lg transition">⏯</button>
+        <button id="ssNext" class="w-10 h-10 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center transition">⏭</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal: Create Playlist / Add to Playlist -->
+  <div id="playlistModal" class="fixed inset-0 z-50 bg-slate-950/60 backdrop-blur-xs hidden items-center justify-center p-4">
+    <div class="surface-card rounded-2xl max-w-md w-full p-5 space-y-4 shadow-xl">
+      <div class="flex items-center justify-between">
+        <h3 id="modalTitle" class="font-bold text-base">Thêm vào Playlist</h3>
+        <button id="closeModalBtn" class="p-1 rounded-lg hover:bg-[var(--bg-subtle)] text-[var(--text-muted)]">✕</button>
+      </div>
+      <div id="modalBody" class="space-y-3"></div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="fixed bottom-5 right-5 z-50 px-4 py-2.5 rounded-xl bg-slate-900 text-white text-xs font-medium shadow-lg border border-emerald-500/40 opacity-0 pointer-events-none transition-opacity duration-200"></div>
+
+  <script>
+    // =========================================================================
+    // 1. VERIFIED BUILT-IN CATALOG (Duy Nhất Pro Standalone)
+    // =========================================================================
+    const YOUTUBE_TRACKS = [
+      // Bolero Lệ Quyên & Dân Ca
+      { id: 'wtwk70IbF1U', title: 'Bên Bến Sông Buồn - Ngọc Hân | MV OFFICIAL', artist: 'Ngọc Hân Official', duration: '5:25', genre: 'Bolero Lệ Quyên', type: 'yt' },
+      { id: 'HDs1tQsYZlI', title: 'Bên Bến Sông Buồn | Ngọc Hân', artist: 'POPS Bolero', duration: '5:24', genre: 'Bolero Lệ Quyên', type: 'yt' },
+      { id: 'fB6r8jtnbiY', title: 'Bên Bến Sông Buồn Nghe Xót Xa Lòng | Nhạc Trữ Tình', artist: 'Trúc Chi Bolero', duration: '5:14', genre: 'Bolero Lệ Quyên', type: 'yt' },
+      { id: 'HjrvKAeAFsk', title: 'Lệ Quyên - Tuyển Tập 20 Ca Khúc Nhạc Trữ Tình, Bolero Hay Nhất', artist: 'Lệ Quyên Official', duration: 'Tuyển tập', genre: 'Bolero Lệ Quyên', type: 'yt' },
+      { id: 'LmqZLG23C_M', title: 'Lệ Quyên - Liên Khúc Bolero Chọn Lọc Nữ Hoàng Phòng Trà', artist: 'Lệ Quyên Official', duration: 'Liên khúc', genre: 'Bolero Lệ Quyên', type: 'yt' },
+      { id: 'vjbd6p7h2V0', title: 'Đêm Nhạc Lệ Quyên Live Stage | Những Tình Khúc Bolero Bất Hủ', artist: 'Lệ Quyên Official', duration: 'Full Show', genre: 'Bolero Lệ Quyên', type: 'yt' },
+      { id: 'QLJ9-9_R-O8', title: 'Lệ Quyên - Tuyển Chọn Nhạc Trữ Tình Bolero Đặc Biệt Hay', artist: 'Lệ Quyên Official', duration: 'Tuyển chọn', genre: 'Bolero Lệ Quyên', type: 'yt' },
+
+      // Nhạc Trẻ Remix
+      { id: 'j9AV_hinsKU', title: 'Nhạc Trend TikTok Remix - Nonstop Việt Mix Bass Cực Mạnh', artist: 'Việt Mix TV', duration: '1:09:23', genre: 'Nhạc Trẻ Remix', type: 'yt' },
+      { id: 'Pct7nShfNEA', title: 'BXH Nhạc Trẻ Remix Hay Nhất Hiện Nay - Top 20 Hot Trend', artist: 'Orinn Mix', duration: '1:00:12', genre: 'Nhạc Trẻ Remix', type: 'yt' },
+      { id: 'tdUZKaT_i-c', title: 'Nhạc Remix TikTok Hay Nhất - BXH Nhạc Trẻ Remix Hot Trend', artist: 'DN TEAM', duration: '1:11:32', genre: 'Nhạc Trẻ Remix', type: 'yt' },
+      { id: 'zf8X1njz-CA', title: 'Top 20 Nhạc Trẻ Remix Triệu View Hay Nhất', artist: 'H2O Remix', duration: '1:08:19', genre: 'Nhạc Trẻ Remix', type: 'yt' },
+
+      // Nhạc Trịnh Huế
+      { id: '-tLravmW0cY', title: 'Huế - Sài Gòn - Hà Nội (Trịnh Công Sơn) || Mộc San', artist: 'Mộc San', duration: 'Nhạc Trịnh', genre: 'Nhạc Trịnh Huế', type: 'yt' },
+      { id: 'i5J_cKfl5BE', title: 'Ca sĩ Khánh Ly trở về Huế & Đêm Nhạc Trịnh: Chiều Trên Quê Hương Tôi', artist: 'Đêm Nhạc Trịnh Huế', duration: 'Live', genre: 'Nhạc Trịnh Huế', type: 'yt' },
+      { id: 'd6YKOBjb918', title: 'Trịnh Công Sơn Music Night at Hue Festival', artist: 'Hue Festival', duration: 'Live', genre: 'Nhạc Trịnh Huế', type: 'yt' },
+      { id: 'CFDFxmK0SSs', title: 'Đêm Nhạc Trịnh: Huế - Sài Gòn - Hà Nội', artist: 'TRT Huế', duration: 'Live', genre: 'Nhạc Trịnh Huế', type: 'yt' },
+      { id: 'yZH5QnlltEc', title: 'Nhớ Chi Lạ Huế Ơi - Như Hải Yến', artist: 'Như Hải Yến', duration: 'MV', genre: 'Nhạc Trịnh Huế', type: 'yt' },
+
+      // Acoustic Quán Cafe
+      { id: 'cWAUaH7TiUE', title: 'Nhạc Quán Cafe Hay Nhất - Nhạc Acoustic 8x 9x Nhẹ Nhàng', artist: 'Nguyễn Văn Chung Music', duration: '1:34:56', genre: 'Acoustic Quán Cafe', type: 'yt' },
+      { id: 'IoKQ905zrxU', title: 'Nhạc Guitar Thư Giãn - Tuyệt Phẩm Dành Riêng Cho Quán Cà Phê', artist: 'Lục Tỉnh Music', duration: '1:07:27', genre: 'Acoustic Quán Cafe', type: 'yt' },
+      { id: 'eDyD7y3M_c0', title: 'Nhạc Acoustic Cho Một Buổi Sáng Nhẹ Nhàng | KIRA', artist: 'The Hanoi Chamomile', duration: '1:03:32', genre: 'Acoustic Quán Cafe', type: 'yt' },
+      { id: 'HTQ8imXUvsY', title: 'Những Bản Nhạc Acoustic Nhẹ Nhàng Ngày Mưa | Guitar Hoà Tấu', artist: 'Guitarist Nhật Đông', duration: '52:02', genre: 'Acoustic Quán Cafe', type: 'yt' },
+
+      // Lofi Chill
+      { id: 'm7Wya6Z-QdM', title: 'Từng Là, Giữa Đại Lộ Đông Tây, Thu Cuối, Có Em Chờ - Nhạc Trẻ Cực Chill', artist: 'Soul Tracks', duration: '1:32:34', genre: 'Lofi Chill', type: 'yt' },
+      { id: 'jzRARRbRv4U', title: 'Xương Rồng, Vết Thương, Ngày Rời Chuyến Bay | Playlist Nhạc Việt Chill', artist: 'Chà Là Chill', duration: '1:32:06', genre: 'Lofi Chill', type: 'yt' },
+      { id: 'F0XLVSbxhAo', title: 'Nhạc Chill Quán Cafe - Những Ca Khúc Lofi Nhẹ Nhàng Hay Nhất', artist: 'Phố Chill', duration: '1:30:48', genre: 'Lofi Chill', type: 'yt' },
+      { id: 'plrqhgNHgHY', title: 'Mơ, Giấc Mơ Trưa, Từng Là, Dấu Mưa - Nhạc Chill Thư Giãn', artist: 'Soul Tracks', duration: '1:29:33', genre: 'Lofi Chill', type: 'yt' }
+    ];
+
+    const DEFAULT_RADIO_STATIONS = [
+      { id: 'vov1', title: 'VOV1 - Thời Sự Quốc Gia', artist: '100 MHz FM · 675 KHz AM', streamUrl: 'https://audio-lss.vov.vn/live/vov1.m3u8', type: 'radio' },
+      { id: 'vov2', title: 'VOV2 - Văn Hóa, Xã Hội & Dân Tộc', artist: '96.5 MHz FM · 549 KHz AM', streamUrl: 'https://audio-lss.vov.vn/live/vov2.m3u8', type: 'radio' },
+      { id: 'vov3', title: 'VOV3 - Âm Nhạc & Giải Trí', artist: '102.7 MHz FM', streamUrl: 'https://audio-lss.vov.vn/live/vov3.m3u8', type: 'radio' },
+      { id: 'vovgthn', title: 'VOV Giao Thông Hà Nội', artist: '91 MHz FM · Trực tiếp', streamUrl: 'https://play.vovgiaothong.vn/live/gthn/playlist.m3u8', type: 'radio' },
+      { id: 'vovgthcm', title: 'VOV Giao Thông TP.HCM', artist: '90 MHz FM · Trực tiếp', streamUrl: 'https://play.vovgiaothong.vn/live/gthcm/playlist.m3u8', type: 'radio' },
+      { id: 'vovgtdh', title: 'VOV Giao Thông Duyên Hải', artist: 'FM Duyên Hải · Trực tiếp', streamUrl: 'https://play.vovgiaothong.vn/live/duyenhai2/playlist.m3u8', type: 'radio' },
+      { id: 'vovgtmk', title: 'VOV Giao Thông Mekong', artist: 'FM Mekong · Trực tiếp', streamUrl: 'https://play.vovgiaothong.vn/live/mekong3/playlist.m3u8', type: 'radio' },
+      { id: 'voh96', title: 'VOH Hà Nội FM 96', artist: '96 MHz FM · Phát thanh trực tiếp', streamUrl: 'https://cloudcdnfm90.tek4tv.vn/HANOI96/stream.m3u8', type: 'radio' },
+      { id: 'kcradio', title: 'KC Radio Asia 80s 90s', artist: 'Nhạc bất hủ 80s 90s', streamUrl: 'https://kcradio.asia/stream/80s90s', type: 'radio' },
+      { id: '_d6bXwHj0HM', title: 'Đọc Truyện Đêm Khuya — VOVLive', artist: 'VOV Live · 1:13:49', duration: '1:13:49', type: 'yt' }
+    ];
+
+    const MOVIE_ITEMS = [
+      { id: 'Y6x3fhTjyJs', title: 'Hài Kịch Hoài Linh: Hai Sư Đụng Độ (Full)', artist: 'Hài Hoài Linh Mới', duration: '1:46:46', type: 'yt' },
+      { id: 'PvyBLzByZR0', title: 'Trấn Thành - Tuyển Tập Hài Kịch Triệu View cùng Lâm Vỹ Dạ, Lê Giang', artist: 'Gala Nhạc Việt', duration: '1:30:43', type: 'yt' },
+      { id: 'PNTnHWQFJIo', title: 'Hài Kịch Hoài Linh: Có Duyên Có Nợ, Làm Vợ Luôn Đi', artist: 'Hài Tuyển Chọn', duration: '1:38:41', type: 'yt' },
+      { id: 'GruTOKzL_jo', title: 'Tìm Lại Chính Mình | Phim Việt Nam Miền Tây Hay Nhất – Full Bộ', artist: 'Ký Ức Tương Lai', duration: '54:57', type: 'yt' },
+      { id: 'T6e2VVlzk1c', title: 'Tiểu Phẩm Hài Khánh Nam & Chí Thiện Hay Nhất', artist: 'Phim Hài Việt', duration: '11:10', type: 'yt' }
+    ];
+
+    const TV_ITEMS = [
+      { id: '6NR5MGBd4r4', title: 'Thời Sự Toàn Cảnh Tối | VTV24', artist: 'VTV24 Tin Tức', duration: '37:48', type: 'yt' },
+      { id: '0E_XmIXKkU8', title: 'Thời Sự Toàn Cảnh Quốc Hội | VTV24', artist: 'VTV24 Tin Tức', duration: '37:47', type: 'yt' },
+      { id: 'lQ67TD4Rlpk', title: 'Thời Sự Toàn Cảnh Trưa | VTV24', artist: 'VTV24 Tin Tức', duration: '19:10', type: 'yt' },
+      { id: '-HKLUV_tK9c', title: 'Tin Nóng 10 Phút | VTV24', artist: 'VTV24 Tin Tức', duration: '9:56', type: 'yt' }
+    ];
+
+    const AMBIENT_TRACKS = [
+      { id: 'amb_rain', title: 'Mưa Phố Huế Thư Giãn', artist: 'Âm thanh tổng hợp · 100% Ngoại tuyến', preset: 'rain', type: 'ambient' },
+      { id: 'amb_lofi', title: 'Hợp Âm Lofi Quán Cafe', artist: 'Âm thanh tổng hợp · 100% Ngoại tuyến', preset: 'lofi', type: 'ambient' },
+      { id: 'amb_ocean', title: 'Sóng Biển Thuận An', artist: 'Âm thanh tổng hợp · 100% Ngoại tuyến', preset: 'ocean', type: 'ambient' }
+    ];
+
+    // =========================================================================
+    // 2. APPLICATION STATE & STORAGE (Safe try/catch)
+    // =========================================================================
+    function loadStore(key, fallback) {
+      try {
+        const raw = localStorage.getItem('dnp_' + key);
+        return raw ? JSON.parse(raw) : fallback;
+      } catch (e) {
+        return fallback;
+      }
+    }
+    function saveStore(key, val) {
+      try {
+        localStorage.setItem('dnp_' + key, JSON.stringify(val));
+      } catch (e) {}
+    }
+
+    const state = {
+      activeCategory: 'youtube', // youtube | radio | movies | tv
+      ytSubTab: 'search',        // search | favorites | playlists | local
+      searchQuery: '',
+      activeGenre: '',
+      customTracks: loadStore('customTracks', []),
+      customRadios: loadStore('customRadios', []),
+      localFiles: [],            // session object URLs
+      favorites: loadStore('favorites', ['wtwk70IbF1U', 'HjrvKAeAFsk']),
+      playlists: loadStore('playlists', [
+        { id: 'pl_default', name: 'Nhạc Hay Duy Nhất', trackIds: ['wtwk70IbF1U', 'HjrvKAeAFsk', '-tLravmW0cY'] }
+      ]),
+      currentTrack: YOUTUBE_TRACKS[0],
+      currentQueue: [...YOUTUBE_TRACKS],
+      isPlaying: false,
+      volume: loadStore('volume', 85),
+      muted: false,
+      bgPlay: true,
+      repeatMode: 0, // 0: off, 1: repeat one, 2: repeat all
+      shuffle: false,
+      wakeLockActive: false,
+      wakeLockObj: null,
+      sleepTimerEnd: null,
+      sleepInterval: null,
+      darkMode: loadStore('darkMode', false)
+    };
+
+    // Media engine handles
+    let ytPlayer = null;
+    let ytReady = false;
+    let pendingYtId = null;
+    let hlsInstance = null;
+    let audioCtx = null;
+    let ambientNodes = [];
+    let ambientGain = null;
+    let ambientLoopTimer = null;
+    let vizAnimId = null;
+
+    // DOM Shortcuts
+    const el = (id) => document.getElementById(id);
+    const audioEl = el('audioEl');
+    const localVideoEl = el('localVideoEl');
+
+    // =========================================================================
+    // 3. UTILITIES & TOAST
+    // =========================================================================
+    let toastTimer = null;
+    function showToast(msg) {
+      const t = el('toast');
+      t.textContent = msg;
+      t.classList.remove('opacity-0', 'pointer-events-none');
+      t.classList.add('opacity-100');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        t.classList.remove('opacity-100');
+        t.classList.add('opacity-0', 'pointer-events-none');
+      }, 2600);
+    }
+
+    function normalizeVi(str) {
+      return (str || '').toLowerCase()
+        .normalize('NFD').replace(/[\u0300-\u036f]/g, '')
+        .replace(/đ/g, 'd');
+    }
+
+    function extractYoutubeId(input) {
+      const s = (input || '').trim();
+      if (/^[a-zA-Z0-9_-]{11}$/.test(s)) return s;
+      const m = s.match(/(?:youtube\.com\/(?:watch\?v=|embed\/|live\/|shorts\/)|youtu\.be\/)([a-zA-Z0-9_-]{11})/);
+      return m ? m[1] : null;
+    }
+
+    function formatTime(sec) {
+      if (!isFinite(sec) || sec < 0) return '0:00';
+      const m = Math.floor(sec / 60);
+      const s = Math.floor(sec % 60);
+      return `${m}:${s < 10 ? '0' : ''}${s}`;
+    }
+
+    function getAllKnownTracks() {
+      return [
+        ...state.customTracks,
+        ...YOUTUBE_TRACKS,
+        ...DEFAULT_RADIO_STATIONS,
+        ...state.customRadios,
+        ...MOVIE_ITEMS,
+        ...TV_ITEMS,
+        ...state.localFiles,
+        ...AMBIENT_TRACKS
+      ];
+    }
+
+    function findTrackById(id) {
+      return getAllKnownTracks().find(t => t.id === id);
+    }
+
+    // =========================================================================
+    // 4. YOUTUBE IFRAME API (Direct In-App Embed, No Bridge)
+    // =========================================================================
+    (function loadYouTubeAPI() {
+      const tag = document.createElement('script');
+      tag.src = 'https://www.youtube.com/iframe_api';
+      document.head.appendChild(tag);
+    })();
+
+    window.onYouTubeIframeAPIReady = function () {
+      ytReady = true;
+      if (pendingYtId) {
+        const id = pendingYtId;
+        pendingYtId = null;
+        mountYouTubePlayer(id, true);
+      }
+    };
+
+    function buildYouTubeEmbedUrl(videoId, autoplay) {
+      const params = new URLSearchParams({
+        autoplay: autoplay ? '1' : '0',
+        rel: '0',
+        modestbranding: '1',
+        playsinline: '1',
+        enablejsapi: '1'
+      });
+      if (window.location && /^https?:$/.test(window.location.protocol) && window.location.origin && window.location.origin !== 'null') {
+        params.set('origin', window.location.origin);
+        params.set('widget_referrer', window.location.href);
+      }
+      return `https://www.youtube.com/embed/${videoId}?${params.toString()}`;
+    }
+
+    function showYtError(code) {
+      const banner = el('ytErrorBanner');
+      if (code === 153) {
+        el('ytErrorTitle').textContent = 'Lỗi 153: Trình duyệt chưa gửi nguồn phát (HTTP Referer) tới YouTube';
+        el('ytErrorDesc').textContent = 'Ứng dụng đã gắn sẵn referrerpolicy="strict-origin-when-cross-origin" để chạy mượt khi đưa lên web (Cloudflare Pages, GitHub Pages, localhost). Lỗi 153 chỉ xuất hiện khi mở trong khung xem thử bị ẩn nguồn hoặc mở trực tiếp file:// trên máy.';
+      } else if (code === 101 || code === 150) {
+        el('ytErrorTitle').textContent = 'Video này bị chủ kênh tắt quyền phát nhúng';
+        el('ytErrorDesc').textContent = 'Nhấn "Chuyển bài khác" để phát bài tiếp theo trong danh sách hoặc chọn bài khác.';
+      } else {
+        el('ytErrorTitle').textContent = `Không thể tải video YouTube (Mã lỗi ${code})`;
+        el('ytErrorDesc').textContent = 'Vui lòng thử tải lại, chọn bài khác hoặc chuyển sang Radio VOV / Nhạc Máy.';
+      }
+      banner.classList.remove('hidden');
+      banner.classList.add('flex');
+      setPlayingUI(false);
+    }
+
+    function hideYtError() {
+      const banner = el('ytErrorBanner');
+      banner.classList.add('hidden');
+      banner.classList.remove('flex');
+    }
+
+    function mountYouTubePlayer(videoId, autoplay) {
+      el('ytStage').classList.remove('hidden');
+      el('audioStage').classList.add('hidden');
+      el('localVideoEl').classList.add('hidden');
+      hideYtError();
+
+      if (ytPlayer && typeof ytPlayer.loadVideoById === 'function') {
+        ytPlayer.setVolume(state.muted ? 0 : state.volume);
+        if (autoplay) ytPlayer.loadVideoById(videoId);
+        else ytPlayer.cueVideoById(videoId);
+        return;
+      }
+
+      // Create iframe explicitly WITH referrerpolicy="strict-origin-when-cross-origin" to prevent YouTube Error 153
+      const embedUrl = buildYouTubeEmbedUrl(videoId, autoplay);
+      el('ytPlayerMount').innerHTML = `<iframe id="ytIframeEl" class="w-full h-full" src="${embedUrl}" title="Duy Nhất Pro YouTube Player" frameborder="0" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>`;
+
+      if (!ytReady || !window.YT || !window.YT.Player) {
+        pendingYtId = videoId;
+        return;
+      }
+
+      try {
+        ytPlayer = new YT.Player('ytIframeEl', {
+          events: {
+            onReady: (e) => {
+              e.target.setVolume(state.muted ? 0 : state.volume);
+              if (autoplay) e.target.playVideo();
+            },
+            onStateChange: (e) => {
+              if (e.data === YT.PlayerState.PLAYING) {
+                hideYtError();
+                setPlayingUI(true);
+              } else if (e.data === YT.PlayerState.PAUSED) {
+                setPlayingUI(false);
+              } else if (e.data === YT.PlayerState.ENDED) {
+                handleTrackEnded();
+              }
+            },
+            onError: (e) => {
+              showYtError(e.data);
+            }
+          }
+        });
+      } catch (err) {
+        // Keep direct iframe running if API bind fails
+      }
+    }
+
+    // =========================================================================
+    // 5. WEB AUDIO AMBIENT SYNTHESIZER (100% Offline Soundscapes)
+    // =========================================================================
+    function stopAmbient() {
+      if (ambientLoopTimer) {
+        clearInterval(ambientLoopTimer);
+        ambientLoopTimer = null;
+      }
+      ambientNodes.forEach(n => {
+        try { n.stop && n.stop(); n.disconnect && n.disconnect(); } catch (e) {}
+      });
+      ambientNodes = [];
+    }
+
+    function startAmbient(preset) {
+      stopAmbient();
+      const AudioCtx = window.AudioContext || window.webkitAudioContext;
+      if (!audioCtx) audioCtx = new AudioCtx();
+      if (audioCtx.state === 'suspended') audioCtx.resume();
+
+      ambientGain = audioCtx.createGain();
+      ambientGain.gain.value = state.muted ? 0 : (state.volume / 100) * 0.45;
+      ambientGain.connect(audioCtx.destination);
+      ambientNodes.push(ambientGain);
+
+      if (preset === 'rain' || preset === 'ocean') {
+        const bufferSize = audioCtx.sampleRate * 2;
+        const noiseBuffer = audioCtx.createBuffer(1, bufferSize, audioCtx.sampleRate);
+        const output = noiseBuffer.getChannelData(0);
+        let lastOut = 0.0;
+        for (let i = 0; i < bufferSize; i++) {
+          const white = Math.random() * 2 - 1;
+          output[i] = (lastOut + (0.02 * white)) / 1.02;
+          lastOut = output[i];
+          output[i] *= 3.2;
+        }
+        const src = audioCtx.createBufferSource();
+        src.buffer = noiseBuffer;
+        src.loop = true;
+
+        const filter = audioCtx.createBiquadFilter();
+        filter.type = preset === 'rain' ? 'bandpass' : 'lowpass';
+        filter.frequency.value = preset === 'rain' ? 950 : 320;
+        filter.Q.value = preset === 'rain' ? 0.6 : 1.0;
+
+        src.connect(filter);
+        filter.connect(ambientGain);
+        src.start();
+        ambientNodes.push(src, filter);
+      } else if (preset === 'lofi') {
+        const chords = [
+          [261.63, 329.63, 392.00, 493.88], // Cmaj7
+          [220.00, 261.63, 329.63, 392.00], // Am7
+          [174.61, 220.00, 261.63, 329.63], // Fmaj7
+          [196.00, 246.94, 293.66, 349.23]  // G7
+        ];
+        let step = 0;
+        const playChord = () => {
+          const chord = chords[step % chords.length];
+          step++;
+          const now = audioCtx.currentTime;
+          chord.forEach(freq => {
+            const osc = audioCtx.createOscillator();
+            const g = audioCtx.createGain();
+            osc.type = 'triangle';
+            osc.frequency.value = freq;
+            g.gain.setValueAtTime(0.001, now);
+            g.gain.linearRampToValueAtTime(0.12, now + 0.35);
+            g.gain.exponentialRampToValueAtTime(0.001, now + 3.4);
+            osc.connect(g);
+            g.connect(ambientGain);
+            osc.start(now);
+            osc.stop(now + 3.5);
+          });
+        };
+        playChord();
+        ambientLoopTimer = setInterval(playChord, 3400);
+      }
+    }
+
+    // =========================================================================
+    // 6. CANVAS VISUALIZER FOR AUDIO / RADIO / AMBIENT
+    // =========================================================================
+    function startVisualizer() {
+      cancelAnimationFrame(vizAnimId);
+      const canvas = el('visualizerCanvas');
+      const ctx = canvas.getContext('2d');
+      let phase = 0;
+
+      function draw() {
+        const rect = canvas.getBoundingClientRect();
+        if (canvas.width !== Math.floor(rect.width) || canvas.height !== Math.floor(rect.height)) {
+          canvas.width = Math.max(300, Math.floor(rect.width));
+          canvas.height = Math.max(150, Math.floor(rect.height));
+        }
+        const w = canvas.width;
+        const h = canvas.height;
+        ctx.clearRect(0, 0, w, h);
+
+        const bars = 36;
+        const barW = w / bars;
+        phase += state.isPlaying ? 0.08 : 0.015;
+
+        for (let i = 0; i < bars; i++) {
+          const norm = i / bars;
+          const wave = state.isPlaying
+            ? (Math.sin(phase + i * 0.45) * 0.4 + Math.cos(phase * 1.4 - i * 0.25) * 0.35 + 0.85) * 0.38
+            : 0.06;
+          const barH = Math.max(6, h * wave * (0.65 + 0.35 * Math.sin(norm * Math.PI)));
+          const x = i * barW + barW * 0.2;
+          const y = h - barH;
+          const grad = ctx.createLinearGradient(0, y, 0, h);
+          grad.addColorStop(0, 'rgba(52, 211, 153, 0.7)');
+          grad.addColorStop(1, 'rgba(5, 150, 105, 0.12)');
+          ctx.fillStyle = grad;
+          ctx.fillRect(x, y, barW * 0.6, barH);
+        }
+        vizAnimId = requestAnimationFrame(draw);
+      }
+      draw();
+    }
+
+    // =========================================================================
+    // 7. UNIFIED PLAYBACK ENGINE
+    // =========================================================================
+    function stopAllEngines() {
+      // Stop YouTube
+      if (ytPlayer && typeof ytPlayer.pauseVideo === 'function') {
+        try { ytPlayer.pauseVideo(); } catch (e) {}
+      }
+      // Stop HLS / HTML5 Audio
+      if (hlsInstance) {
+        hlsInstance.destroy();
+        hlsInstance = null;
+      }
+      audioEl.pause();
+      audioEl.removeAttribute('src');
+      audioEl.load();
+      // Stop Local Video
+      localVideoEl.pause();
+      localVideoEl.removeAttribute('src');
+      localVideoEl.load();
+      // Stop Ambient
+      stopAmbient();
+      setPlayingUI(false);
+    }
+
+    function playTrack(track, queue) {
+      if (!track) return;
+      stopAllEngines();
+
+      state.currentTrack = track;
+      if (Array.isArray(queue) && queue.length) {
+        state.currentQueue = queue;
+      }
+
+      // Update header & bar info
+      el('barTrackTitle').textContent = track.title;
+      el('barTrackMeta').textContent = track.artist || 'Duy Nhất Pro';
+      el('ssTrackTitle').textContent = track.title;
+
+      const badgeMap = { yt: 'YT', radio: 'FM', localAudio: 'MP3', localVideo: 'MP4', hlsVideo: 'TV', ambient: 'OFFLINE' };
+      el('barSourceBadge').textContent = badgeMap[track.type] || 'PRO';
+      updateLikeCurrentButton();
+      updateMediaSession(track);
+
+      if (track.type === 'yt') {
+        mountYouTubePlayer(track.id, true);
+        setPlayingUI(true);
+      } else if (track.type === 'radio') {
+        el('ytStage').classList.add('hidden');
+        el('localVideoEl').classList.add('hidden');
+        el('audioStage').classList.remove('hidden');
+        el('audioSeekWrap').classList.add('hidden');
+        el('stageQuickPlayBtn').classList.add('hidden');
+        el('stageBadge').textContent = 'RADIO TRỰC TIẾP · FM';
+        el('stageTitle').textContent = track.title;
+        el('stageSubtitle').textContent = track.artist || 'Phát trực tiếp trong ứng dụng';
+        el('stageStatusPill').classList.remove('hidden');
+        el('stageStatusPill').classList.add('inline-flex');
+        el('stageStatusText').textContent = 'Đang kết nối luồng sóng...';
+
+        audioEl.volume = state.muted ? 0 : state.volume / 100;
+        const url = track.streamUrl;
+
+        if (url.includes('.m3u8') && window.Hls && Hls.isSupported()) {
+          hlsInstance = new Hls({ enableWorker: true, lowLatencyMode: true });
+          hlsInstance.loadSource(url);
+          hlsInstance.attachMedia(audioEl);
+          hlsInstance.on(Hls.Events.MANIFEST_PARSED, () => {
+            audioEl.play().then(() => {
+              setPlayingUI(true);
+              el('stageStatusText').textContent = 'Đang phát sóng trực tiếp';
+            }).catch(() => {
+              el('stageStatusText').textContent = 'Nhấn nút Phát để nghe kênh này';
+            });
+          });
+          hlsInstance.on(Hls.Events.ERROR, (ev, data) => {
+            if (data.fatal) {
+              el('stageStatusText').textContent = 'Luồng kênh tạm bận hoặc bị chặn CORS trên mạng này';
+              setPlayingUI(false);
+            }
+          });
+        } else {
+          audioEl.src = url;
+          audioEl.play().then(() => {
+            setPlayingUI(true);
+            el('stageStatusText').textContent = 'Đang phát sóng trực tiếp';
+          }).catch(() => {
+            el('stageStatusText').textContent = 'Không thể phát trực tiếp luồng này trên trình duyệt hiện tại';
+            setPlayingUI(false);
+          });
+        }
+        startVisualizer();
+      } else if (track.type === 'localAudio') {
+        el('ytStage').classList.add('hidden');
+        el('localVideoEl').classList.add('hidden');
+        el('audioStage').classList.remove('hidden');
+        el('audioSeekWrap').classList.remove('hidden');
+        el('stageQuickPlayBtn').classList.add('hidden');
+        el('stageBadge').textContent = 'NHẠC TRÊN MÁY · NGOẠI TUYẾN';
+        el('stageTitle').textContent = track.title;
+        el('stageSubtitle').textContent = track.artist || 'Tệp cục bộ';
+        el('stageStatusPill').classList.add('hidden');
+
+        audioEl.src = track.objectUrl;
+        audioEl.volume = state.muted ? 0 : state.volume / 100;
+        audioEl.play().then(() => setPlayingUI(true)).catch(() => {});
+        startVisualizer();
+      } else if (track.type === 'localVideo' || track.type === 'hlsVideo') {
+        el('ytStage').classList.add('hidden');
+        el('audioStage').classList.add('hidden');
+        el('localVideoEl').classList.remove('hidden');
+        localVideoEl.volume = state.muted ? 0 : state.volume / 100;
+        if (track.type === 'hlsVideo' && track.streamUrl.includes('.m3u8') && window.Hls && Hls.isSupported()) {
+          hlsInstance = new Hls({ enableWorker: true, lowLatencyMode: true });
+          hlsInstance.loadSource(track.streamUrl);
+          hlsInstance.attachMedia(localVideoEl);
+          hlsInstance.on(Hls.Events.MANIFEST_PARSED, () => {
+            localVideoEl.play().then(() => setPlayingUI(true)).catch(() => {});
+          });
+        } else {
+          localVideoEl.src = track.type === 'hlsVideo' ? track.streamUrl : track.objectUrl;
+          localVideoEl.play().then(() => setPlayingUI(true)).catch(() => {});
+        }
+      } else if (track.type === 'ambient') {
+        el('ytStage').classList.add('hidden');
+        el('localVideoEl').classList.add('hidden');
+        el('audioStage').classList.remove('hidden');
+        el('audioSeekWrap').classList.add('hidden');
+        el('stageQuickPlayBtn').classList.add('hidden');
+        el('stageBadge').textContent = 'THƯ GIÃN TÍCH HỢP · 100% OFFLINE';
+        el('stageTitle').textContent = track.title;
+        el('stageSubtitle').textContent = track.artist;
+        el('stageStatusPill').classList.remove('hidden');
+        el('stageStatusPill').classList.add('inline-flex');
+        el('stageStatusText').textContent = 'Đang phát âm thanh thư giãn nội bộ';
+        startAmbient(track.preset);
+        setPlayingUI(true);
+        startVisualizer();
+      }
+
+      renderAllLists();
+    }
+
+    function togglePlayPause() {
+      const t = state.currentTrack;
+      if (!t) return;
+
+      if (t.type === 'yt') {
+        if (ytPlayer && typeof ytPlayer.getPlayerState === 'function') {
+          const st = ytPlayer.getPlayerState();
+          if (st === YT.PlayerState.PLAYING) {
+            ytPlayer.pauseVideo();
+            setPlayingUI(false);
+          } else {
+            ytPlayer.playVideo();
+            setPlayingUI(true);
+          }
+        } else {
+          playTrack(t, state.currentQueue);
+        }
+      } else if (t.type === 'radio' || t.type === 'localAudio') {
+        if (audioEl.paused) {
+          if (!audioEl.src && !hlsInstance) {
+            playTrack(t, state.currentQueue);
+          } else {
+            audioEl.play().then(() => setPlayingUI(true)).catch(() => {});
+          }
+        } else {
+          audioEl.pause();
+          setPlayingUI(false);
+        }
+      } else if (t.type === 'localVideo' || t.type === 'hlsVideo') {
+        if (localVideoEl.paused) {
+          localVideoEl.play().then(() => setPlayingUI(true)).catch(() => {});
+        } else {
+          localVideoEl.pause();
+          setPlayingUI(false);
+        }
+      } else if (t.type === 'ambient') {
+        if (state.isPlaying) {
+          stopAmbient();
+          setPlayingUI(false);
+          el('stageStatusText').textContent = 'Đã tạm dừng';
+        } else {
+          startAmbient(t.preset);
+          setPlayingUI(true);
+          el('stageStatusText').textContent = 'Đang phát âm thanh thư giãn nội bộ';
+        }
+      }
+    }
+
+    function handleTrackEnded() {
+      if (state.repeatMode === 1 && state.currentTrack) {
+        playTrack(state.currentTrack, state.currentQueue);
+        return;
+      }
+      playNext();
+    }
+
+    function playNext() {
+      const q = state.currentQueue;
+      if (!q || !q.length) return;
+      if (state.shuffle && q.length > 1) {
+        const randIdx = Math.floor(Math.random() * q.length);
+        playTrack(q[randIdx], q);
+        return;
+      }
+      const idx = q.findIndex(x => x.id === (state.currentTrack && state.currentTrack.id));
+      const nextIdx = idx + 1;
+      if (nextIdx < q.length) {
+        playTrack(q[nextIdx], q);
+      } else if (state.repeatMode === 2) {
+        playTrack(q[0], q);
+      } else {
+        setPlayingUI(false);
+      }
+    }
+
+    function playPrev() {
+      const q = state.currentQueue;
+      if (!q || !q.length) return;
+      const idx = q.findIndex(x => x.id === (state.currentTrack && state.currentTrack.id));
+      const prevIdx = idx > 0 ? idx - 1 : q.length - 1;
+      playTrack(q[prevIdx], q);
+    }
+
+    function setPlayingUI(playing) {
+      state.isPlaying = playing;
+      const icon = el('playPauseIcon');
+      const eq = el('nowPlayingEq');
+      if (playing) {
+        icon.innerHTML = '<path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/>';
+        eq.classList.remove('hidden');
+        eq.classList.add('flex');
+      } else {
+        icon.innerHTML = '<path d="M8 5v14l11-7z"/>';
+        eq.classList.add('hidden');
+        eq.classList.remove('flex');
+      }
+    }
+
+    function applyVolume(val) {
+      state.volume = Math.max(0, Math.min(100, Number(val)));
+      saveStore('volume', state.volume);
+      el('volumeSlider').value = state.volume;
+      el('volumeText').textContent = (state.muted ? 0 : state.volume) + '%';
+
+      const effective = state.muted ? 0 : state.volume;
+      if (ytPlayer && typeof ytPlayer.setVolume === 'function') {
+        try { ytPlayer.setVolume(effective); } catch (e) {}
+      }
+      audioEl.volume = effective / 100;
+      localVideoEl.volume = effective / 100;
+      if (ambientGain) {
+        ambientGain.gain.value = (effective / 100) * 0.45;
+      }
+    }
+
+    function updateMediaSession(track) {
+      if (!state.bgPlay || !('mediaSession' in navigator)) return;
+      try {
+        navigator.mediaSession.metadata = new MediaMetadata({
+          title: track.title,
+          artist: track.artist || 'Duy Nhất Pro',
+          album: 'Duy Nhất Pro — Nhạc & Giải Trí'
+        });
+        navigator.mediaSession.setActionHandler('play', () => togglePlayPause());
+        navigator.mediaSession.setActionHandler('pause', () => togglePlayPause());
+        navigator.mediaSession.setActionHandler('previoustrack', () => playPrev());
+        navigator.mediaSession.setActionHandler('nexttrack', () => playNext());
+      } catch (e) {}
+    }
+
+    // Audio seek & ended listeners
+    audioEl.addEventListener('timeupdate', () => {
+      if (!isFinite(audioEl.duration) || audioEl.duration <= 0) return;
+      el('audioSeekRange').value = Math.floor((audioEl.currentTime / audioEl.duration) * 100);
+      el('audioCurTime').textContent = formatTime(audioEl.currentTime);
+      el('audioDurTime').textContent = formatTime(audioEl.duration);
+    });
+    audioEl.addEventListener('ended', handleTrackEnded);
+    localVideoEl.addEventListener('ended', handleTrackEnded);
+    el('audioSeekRange').addEventListener('input', (e) => {
+      if (isFinite(audioEl.duration) && audioEl.duration > 0) {
+        audioEl.currentTime = (Number(e.target.value) / 100) * audioEl.duration;
+      }
+    });
+
+    // =========================================================================
+    // 8. FAVORITES & PLAYLISTS
+    // =========================================================================
+    function toggleFavorite(trackId) {
+      const idx = state.favorites.indexOf(trackId);
+      if (idx >= 0) {
+        state.favorites.splice(idx, 1);
+        showToast('Đã bỏ khỏi danh sách Thích');
+      } else {
+        state.favorites.unshift(trackId);
+        showToast('Đã thêm vào danh sách Thích');
+      }
+      saveStore('favorites', state.favorites);
+      updateLikeCurrentButton();
+      renderAllLists();
+    }
+
+    function updateLikeCurrentButton() {
+      const id = state.currentTrack && state.currentTrack.id;
+      const liked = id && state.favorites.includes(id);
+      el('likeCurrentHeart').textContent = liked ? '❤️' : '♡';
+      el('favCountBadge').textContent = state.favorites.length;
+    }
+
+    function openAddToPlaylistModal(trackId) {
+      const track = findTrackById(trackId);
+      if (!track) return;
+      el('modalTitle').textContent = 'Thêm vào Playlist';
+      const body = el('modalBody');
+      body.innerHTML = `
+        <div class="text-xs text-[var(--text-muted)] truncate">Bài chọn: <strong class="text-[var(--text-main)]">${escapeHtml(track.title)}</strong></div>
+        <div class="space-y-1.5 max-h-52 overflow-y-auto">
+          ${state.playlists.map(pl => {
+            const exists = pl.trackIds.includes(trackId);
+            return `<button data-add-pl="${pl.id}" class="w-full flex items-center justify-between px-3 py-2.5 rounded-xl subtle-bg hover:border-emerald-500 text-xs font-semibold transition">
+              <span>📁 ${escapeHtml(pl.name)} (${pl.trackIds.length} bài)</span>
+              <span class="${exists ? 'text-emerald-600' : 'text-[var(--text-muted)]'}">${exists ? 'Đã có ✓' : '+ Thêm'}</span>
+            </button>`;
+          }).join('')}
+        </div>
+        <div class="pt-2 border-t border-[var(--border-soft)] flex gap-2">
+          <input id="quickNewPlInput" type="text" placeholder="Hoặc tạo playlist mới..." class="flex-1 px-3 py-2 rounded-xl subtle-bg text-xs focus:outline-none focus:border-emerald-500" />
+          <button id="quickCreatePlBtn" class="px-3 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold">Tạo & Thêm</button>
+        </div>
+      `;
+      body.querySelectorAll('[data-add-pl]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const pl = state.playlists.find(p => p.id === btn.dataset.addPl);
+          if (pl) {
+            if (!pl.trackIds.includes(trackId)) {
+              pl.trackIds.push(trackId);
+              saveStore('playlists', state.playlists);
+              showToast(`Đã thêm vào "${pl.name}"`);
+            } else {
+              showToast(`Bài hát đã có trong "${pl.name}"`);
+            }
+            closeModal();
+            renderPlaylists();
+          }
+        });
+      });
+      el('quickCreatePlBtn').addEventListener('click', () => {
+        const name = el('quickNewPlInput').value.trim();
+        if (!name) return;
+        state.playlists.unshift({ id: 'pl_' + Date.now(), name, trackIds: [trackId] });
+        saveStore('playlists', state.playlists);
+        showToast(`Đã tạo playlist "${name}"`);
+        closeModal();
+        renderPlaylists();
+      });
+      openModal();
+    }
+
+    function openCreatePlaylistModal() {
+      el('modalTitle').textContent = 'Tạo Playlist Mới';
+      const body = el('modalBody');
+      body.innerHTML = `
+        <input id="newPlNameInput" type="text" placeholder="Nhập tên playlist (VD: Bolero Đêm Khuya)" class="w-full px-3.5 py-2.5 rounded-xl subtle-bg text-sm focus:outline-none focus:border-emerald-500" />
+        <div class="flex justify-end gap-2">
+          <button id="cancelNewPl" class="px-4 py-2 rounded-xl subtle-bg text-xs font-semibold">Hủy</button>
+          <button id="confirmNewPl" class="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold">Tạo Playlist</button>
+        </div>
+      `;
+      el('cancelNewPl').addEventListener('click', closeModal);
+      el('confirmNewPl').addEventListener('click', () => {
+        const name = el('newPlNameInput').value.trim();
+        if (!name) return;
+        state.playlists.unshift({ id: 'pl_' + Date.now(), name, trackIds: [] });
+        saveStore('playlists', state.playlists);
+        showToast(`Đã tạo playlist "${name}"`);
+        closeModal();
+        renderPlaylists();
+      });
+      openModal();
+      setTimeout(() => el('newPlNameInput').focus(), 50);
+    }
+
+    function openModal() {
+      el('playlistModal').classList.remove('hidden');
+      el('playlistModal').classList.add('flex');
+    }
+    function closeModal() {
+      el('playlistModal').classList.add('hidden');
+      el('playlistModal').classList.remove('flex');
+    }
+
+    // =========================================================================
+    // 9. RENDERERS
+    // =========================================================================
+    function escapeHtml(str) {
+      return String(str || '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+    }
+
+    function buildTrackCard(track, queue, showPlaylistBtn = true) {
+      const isActive = state.currentTrack && state.currentTrack.id === track.id;
+      const isLiked = state.favorites.includes(track.id);
+      const div = document.createElement('div');
+      div.className = `track-row rounded-xl px-3.5 py-2.5 flex items-center justify-between gap-3 cursor-pointer ${isActive ? 'is-active' : ''}`;
+      div.innerHTML = `
+        <div class="flex items-center gap-3 min-w-0 flex-1">
+          <div class="w-9 h-9 rounded-lg flex items-center justify-center shrink-0 ${isActive ? 'bg-emerald-600 text-white' : 'bg-emerald-50 text-emerald-700 dark:bg-emerald-950/60 dark:text-emerald-300'}">
+            ${isActive && state.isPlaying ? '🔊' : '▶'}
+          </div>
+          <div class="min-w-0">
+            <div class="font-semibold text-sm truncate">${escapeHtml(track.title)}</div>
+            <div class="text-xs text-[var(--text-muted)] truncate">${escapeHtml(track.artist || 'Duy Nhất Pro')}${track.duration ? ' · ' + escapeHtml(track.duration) : ''}</div>
+          </div>
+        </div>
+        <div class="flex items-center gap-1.5 shrink-0">
+          ${showPlaylistBtn ? `<button class="btn-add-pl w-8 h-8 rounded-lg subtle-bg hover:border-emerald-500 flex items-center justify-center text-xs transition" title="Thêm vào Playlist">📁+</button>` : ''}
+          <button class="btn-like w-8 h-8 rounded-lg subtle-bg hover:border-rose-400 flex items-center justify-center text-xs transition" title="Yêu thích">${isLiked ? '❤️' : '♡'}</button>
+        </div>
+      `;
+      div.addEventListener('click', (e) => {
+        if (e.target.closest('.btn-like')) {
+          e.stopPropagation();
+          toggleFavorite(track.id);
+          return;
+        }
+        if (e.target.closest('.btn-add-pl')) {
+          e.stopPropagation();
+          openAddToPlaylistModal(track.id);
+          return;
+        }
+        playTrack(track, queue);
+      });
+      return div;
+    }
+
+    function renderYoutubeTracks() {
+      const container = el('youtubeTrackList');
+      container.innerHTML = '';
+      const allYt = [...state.customTracks, ...YOUTUBE_TRACKS];
+      const q = normalizeVi(state.searchQuery);
+      const g = state.activeGenre;
+
+      let filtered = allYt.filter(t => {
+        if (g && t.genre !== g) return false;
+        if (!q) return true;
+        return normalizeVi(t.title).includes(q) || normalizeVi(t.artist).includes(q) || normalizeVi(t.genre).includes(q);
+      });
+
+      el('resultsHeading').textContent = g
+        ? `THỂ LOẠI: ${g.toUpperCase()} (${filtered.length})`
+        : (q ? `KẾT QUẢ TÌM KIẾM (${filtered.length})` : `ĐỀ XUẤT NỔI BẬT (${filtered.length})`);
+
+      if (!filtered.length) {
+        container.innerHTML = `<div class="surface-card rounded-xl p-6 text-center text-xs text-[var(--text-muted)]">Không tìm thấy bài phù hợp trong thư viện sẵn có. Bạn có thể dán trực tiếp link YouTube (VD: https://youtu.be/...) vào ô tìm kiếm để phát ngay trong ứng dụng!</div>`;
+        return;
+      }
+
+      filtered.forEach(t => container.appendChild(buildTrackCard(t, filtered, true)));
+    }
+
+    function renderFavorites() {
+      const container = el('favoritesList');
+      container.innerHTML = '';
+      el('favCountBadge').textContent = state.favorites.length;
+      const favTracks = state.favorites.map(findTrackById).filter(Boolean);
+
+      if (!favTracks.length) {
+        container.innerHTML = `<div class="surface-card rounded-xl p-6 text-center text-xs text-[var(--text-muted)]">Chưa có bài hát yêu thích nào. Nhấn biểu tượng ♡ ở bất kỳ bài nào để lưu lại!</div>`;
+        return;
+      }
+      favTracks.forEach(t => container.appendChild(buildTrackCard(t, favTracks, true)));
+    }
+
+    function renderPlaylists() {
+      const container = el('playlistsContainer');
+      container.innerHTML = '';
+      if (!state.playlists.length) {
+        container.innerHTML = `<div class="surface-card rounded-xl p-6 text-center text-xs text-[var(--text-muted)]">Chưa có playlist nào. Nhấn "+ Tạo Playlist mới" để bắt đầu!</div>`;
+        return;
+      }
+
+      state.playlists.forEach(pl => {
+        const tracks = pl.trackIds.map(findTrackById).filter(Boolean);
+        const card = document.createElement('div');
+        card.className = 'surface-card rounded-2xl p-4 space-y-2.5';
+        card.innerHTML = `
+          <div class="flex items-center justify-between gap-2">
+            <div>
+              <div class="font-bold text-sm">📁 ${escapeHtml(pl.name)}</div>
+              <div class="text-xs text-[var(--text-muted)]">${tracks.length} bài hát</div>
+            </div>
+            <div class="flex items-center gap-1.5">
+              <button class="pl-play px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold transition">▶ Phát</button>
+              <button class="pl-del px-2.5 py-1.5 rounded-lg subtle-bg hover:border-rose-400 text-rose-600 dark:text-rose-400 text-xs font-semibold transition">Xóa</button>
+            </div>
+          </div>
+          <div class="pl-tracks space-y-1.5"></div>
+        `;
+        card.querySelector('.pl-play').addEventListener('click', () => {
+          if (tracks.length) playTrack(tracks[0], tracks);
+          else showToast('Playlist này chưa có bài hát nào');
+        });
+        card.querySelector('.pl-del').addEventListener('click', () => {
+          state.playlists = state.playlists.filter(p => p.id !== pl.id);
+          saveStore('playlists', state.playlists);
+          showToast(`Đã xóa playlist "${pl.name}"`);
+          renderPlaylists();
+        });
+
+        const listEl = card.querySelector('.pl-tracks');
+        if (!tracks.length) {
+          listEl.innerHTML = `<div class="text-xs text-[var(--text-muted)] italic">Chưa có bài hát — nhấn nút 📁+ trên bài hát để thêm vào đây.</div>`;
+        } else {
+          tracks.forEach(t => {
+            const row = document.createElement('div');
+            row.className = 'flex items-center justify-between gap-2 px-3 py-2 rounded-xl subtle-bg text-xs cursor-pointer hover:border-emerald-500 transition';
+            row.innerHTML = `
+              <span class="truncate font-medium">▶ ${escapeHtml(t.title)}</span>
+              <button class="rm-item text-rose-500 hover:underline shrink-0">Bỏ</button>
+            `;
+            row.addEventListener('click', (e) => {
+              if (e.target.closest('.rm-item')) {
+                e.stopPropagation();
+                pl.trackIds = pl.trackIds.filter(id => id !== t.id);
+                saveStore('playlists', state.playlists);
+                renderPlaylists();
+                return;
+              }
+              playTrack(t, tracks);
+            });
+            listEl.appendChild(row);
+          });
+        }
+        container.appendChild(card);
+      });
+    }
+
+    function renderLocalAndAmbient() {
+      el('localCountBadge').textContent = state.localFiles.length;
+      const list = el('localFilesList');
+      list.innerHTML = '';
+      if (!state.localFiles.length) {
+        list.innerHTML = `<div class="surface-card rounded-xl p-4 text-center text-xs text-[var(--text-muted)]">Chưa có tệp nhạc/video nào từ thiết bị.</div>`;
+      } else {
+        state.localFiles.forEach(f => list.appendChild(buildTrackCard(f, state.localFiles, false)));
+      }
+
+      const amb = el('ambientList');
+      amb.innerHTML = '';
+      AMBIENT_TRACKS.forEach(t => {
+        const isActive = state.currentTrack && state.currentTrack.id === t.id;
+        const btn = document.createElement('button');
+        btn.className = `track-row rounded-xl p-3 text-left transition ${isActive ? 'is-active' : ''}`;
+        btn.innerHTML = `
+          <div class="font-semibold text-xs mb-0.5">${isActive && state.isPlaying ? '🔊' : '🌿'} ${escapeHtml(t.title)}</div>
+          <div class="text-[11px] text-[var(--text-muted)]">${escapeHtml(t.artist)}</div>
+        `;
+        btn.addEventListener('click', () => playTrack(t, AMBIENT_TRACKS));
+        amb.appendChild(btn);
+      });
+    }
+
+    function renderRadio() {
+      const list = el('radioList');
+      list.innerHTML = '';
+      const allRadio = [...state.customRadios, ...DEFAULT_RADIO_STATIONS];
+      allRadio.forEach(st => {
+        const isActive = state.currentTrack && state.currentTrack.id === st.id;
+        const card = document.createElement('div');
+        card.className = `track-row rounded-xl p-3.5 flex items-center justify-between gap-3 cursor-pointer ${isActive ? 'is-active' : ''}`;
+        card.innerHTML = `
+          <div class="flex items-center gap-3 min-w-0">
+            <div class="w-10 h-10 rounded-xl flex items-center justify-center shrink-0 ${isActive ? 'bg-emerald-600 text-white' : 'bg-emerald-50 text-emerald-700 dark:bg-emerald-950/60 dark:text-emerald-300'}">
+              📻
+            </div>
+            <div class="min-w-0">
+              <div class="font-bold text-sm truncate">${escapeHtml(st.title)}</div>
+              <div class="text-xs text-[var(--text-muted)] truncate">${escapeHtml(st.artist)}</div>
+            </div>
+          </div>
+          <span class="px-2.5 py-1 rounded-lg text-[11px] font-bold shrink-0 ${isActive ? 'bg-emerald-600 text-white' : 'subtle-bg text-emerald-600 dark:text-emerald-400'}">
+            ${isActive && state.isPlaying ? 'Đang nghe' : 'Nghe'}
+          </span>
+        `;
+        card.addEventListener('click', () => playTrack(st, allRadio));
+        list.appendChild(card);
+      });
+    }
+
+    function renderMovies() {
+      const list = el('moviesList');
+      list.innerHTML = '';
+      MOVIE_ITEMS.forEach(m => list.appendChild(buildTrackCard(m, MOVIE_ITEMS, true)));
+    }
+
+    function renderTv() {
+      const list = el('tvList');
+      list.innerHTML = '';
+      TV_ITEMS.forEach(tv => list.appendChild(buildTrackCard(tv, TV_ITEMS, false)));
+    }
+
+    function renderAllLists() {
+      renderYoutubeTracks();
+      renderFavorites();
+      renderPlaylists();
+      renderLocalAndAmbient();
+      renderRadio();
+      renderMovies();
+      renderTv();
+    }
+
+    // =========================================================================
+    // 10. NAVIGATION, THEME, SLEEP TIMER, WAKE LOCK & CLOCK
+    // =========================================================================
+    function switchCategory(cat) {
+      state.activeCategory = cat;
+      // Update 4 main pills
+      document.querySelectorAll('.cat-tab').forEach(b => {
+        const active = b.dataset.cat === cat;
+        b.classList.toggle('pill-active', active);
+        b.classList.toggle('pill-idle', !active);
+      });
+      // Update sidebar
+      document.querySelectorAll('.sidebar-item').forEach(b => {
+        const navKey = b.dataset.nav;
+        const match = (cat === 'youtube' && state.ytSubTab === 'local') ? (navKey === 'local') : (navKey === cat);
+        b.classList.toggle('active', match);
+      });
+      // Toggle panels
+      el('panelYoutube').classList.toggle('hidden', cat !== 'youtube');
+      el('panelRadio').classList.toggle('hidden', cat !== 'radio');
+      el('panelMovies').classList.toggle('hidden', cat !== 'movies');
+      el('panelTv').classList.toggle('hidden', cat !== 'tv');
+      closeMobileSidebar();
+    }
+
+    function switchYtSubTab(sub) {
+      state.ytSubTab = sub;
+      document.querySelectorAll('.sub-tab').forEach(b => {
+        const active = b.dataset.sub === sub;
+        b.classList.toggle('pill-active', active);
+        b.classList.toggle('pill-idle', !active);
+      });
+      el('subViewSearch').classList.toggle('hidden', sub !== 'search');
+      el('subViewFavorites').classList.toggle('hidden', sub !== 'favorites');
+      el('subViewPlaylists').classList.toggle('hidden', sub !== 'playlists');
+      el('subViewLocal').classList.toggle('hidden', sub !== 'local');
+
+      if (state.activeCategory === 'youtube') {
+        document.querySelectorAll('.sidebar-item').forEach(b => {
+          b.classList.toggle('active', sub === 'local' ? b.dataset.nav === 'local' : b.dataset.nav === 'youtube');
+        });
+      }
+    }
+
+    function applyTheme(dark) {
+      state.darkMode = !!dark;
+      saveStore('darkMode', state.darkMode);
+      document.documentElement.classList.toggle('dark', state.darkMode);
+      el('sidebarThemeLabel').textContent = state.darkMode ? 'Chế Độ Sáng' : 'Chế Độ Đêm';
+    }
+
+    function setSleepTimer(minutes) {
+      clearInterval(state.sleepInterval);
+      state.sleepInterval = null;
+      if (!minutes || minutes <= 0) {
+        state.sleepTimerEnd = null;
+        el('sleepTimerStatus').textContent = 'Hẹn giờ tắt nhạc: Đang tắt';
+        showToast('Đã hủy hẹn giờ tắt nhạc');
+        return;
+      }
+      state.sleepTimerEnd = Date.now() + minutes * 60 * 1000;
+      showToast(`Sẽ tự dừng nhạc sau ${minutes} phút`);
+      const tick = () => {
+        const rem = Math.max(0, Math.ceil((state.sleepTimerEnd - Date.now()) / 1000));
+        if (rem <= 0) {
+          clearInterval(state.sleepInterval);
+          state.sleepTimerEnd = null;
+          el('sleepTimerStatus').textContent = 'Hẹn giờ tắt nhạc: Đã tự động dừng';
+          stopAllEngines();
+          showToast('Đã hết giờ hẹn — nhạc đã dừng');
+          return;
+        }
+        el('sleepTimerStatus').textContent = `Hẹn giờ tắt nhạc: Còn ${formatTime(rem)}`;
+      };
+      tick();
+      state.sleepInterval = setInterval(tick, 1000);
+    }
+
+    async function toggleWakeLock() {
+      if (state.wakeLockActive) {
+        if (state.wakeLockObj) {
+          try { await state.wakeLockObj.release(); } catch (e) {}
+          state.wakeLockObj = null;
+        }
+        state.wakeLockActive = false;
+        el('btnWakeLock').classList.remove('pill-active');
+        el('btnWakeLock').classList.add('pill-idle');
+        el('wakeLockLabel').textContent = 'Giữ màn hình';
+        showToast('Đã tắt giữ sáng màn hình');
+        return;
+      }
+      state.wakeLockActive = true;
+      el('btnWakeLock').classList.add('pill-active');
+      el('btnWakeLock').classList.remove('pill-idle');
+      el('wakeLockLabel').textContent = 'Giữ màn hình: BẬT';
+      if ('wakeLock' in navigator) {
+        try {
+          state.wakeLockObj = await navigator.wakeLock.request('screen');
+          showToast('Đã bật giữ sáng màn hình');
+        } catch (e) {
+          showToast('Đã bật chế độ giữ màn hình (tùy trình duyệt hỗ trợ)');
+        }
+      } else {
+        showToast('Đã bật chế độ giữ màn hình');
+      }
+    }
+
+    function openMobileSidebar() {
+      el('sidebar').classList.remove('-translate-x-full');
+      el('sidebarBackdrop').classList.remove('hidden');
+    }
+    function closeMobileSidebar() {
+      el('sidebar').classList.add('-translate-x-full');
+      el('sidebarBackdrop').classList.add('hidden');
+    }
+
+    function updateClocks() {
+      const now = new Date();
+      const pad = n => String(n).padStart(2, '0');
+      const timeFull = `${pad(now.getHours())}:${pad(now.getMinutes())}:${pad(now.getSeconds())}`;
+      const timeShort = `${pad(now.getHours())}:${pad(now.getMinutes())}`;
+      el('headerClock').textContent = timeFull;
+      el('ssClock').textContent = timeShort;
+      const days = ['Chủ Nhật', 'Thứ Hai', 'Thứ Ba', 'Thứ Tư', 'Thứ Năm', 'Thứ Sáu', 'Thứ Bảy'];
+      el('ssDate').textContent = `${days[now.getDay()]}, ${pad(now.getDate())}/${pad(now.getMonth() + 1)}/${now.getFullYear()}`;
+    }
+
+    function handleLocalFiles(files) {
+      if (!files || !files.length) return;
+      const added = [];
+      Array.from(files).forEach(file => {
+        const isVideo = file.type.startsWith('video/');
+        const item = {
+          id: 'loc_' + Date.now() + '_' + Math.random().toString(36).slice(2, 7),
+          title: file.name.replace(/\.[^/.]+$/, ''),
+          artist: (isVideo ? 'Video trên máy' : 'Nhạc trên máy') + ' · ' + (file.size / (1024 * 1024)).toFixed(1) + ' MB',
+          objectUrl: URL.createObjectURL(file),
+          type: isVideo ? 'localVideo' : 'localAudio'
+        };
+        state.localFiles.unshift(item);
+        added.push(item);
+      });
+      renderLocalAndAmbient();
+      if (added.length) {
+        playTrack(added[0], state.localFiles);
+        showToast(`Đã thêm ${added.length} tệp từ thiết bị`);
+      }
+    }
+
+    // =========================================================================
+    // 11. EVENT BINDINGS & INIT
+    // =========================================================================
+    el('openSidebarBtn').addEventListener('click', openMobileSidebar);
+    el('closeSidebarBtn').addEventListener('click', closeMobileSidebar);
+    el('sidebarBackdrop').addEventListener('click', closeMobileSidebar);
+
+    document.querySelectorAll('.sidebar-item').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const nav = btn.dataset.nav;
+        if (nav === 'local') {
+          switchCategory('youtube');
+          switchYtSubTab('local');
+        } else {
+          switchCategory(nav);
+          if (nav === 'youtube' && state.ytSubTab === 'local') switchYtSubTab('search');
+        }
+      });
+    });
+
+    document.querySelectorAll('.cat-tab').forEach(btn => {
+      btn.addEventListener('click', () => switchCategory(btn.dataset.cat));
+    });
+
+    document.querySelectorAll('.sub-tab').forEach(btn => {
+      btn.addEventListener('click', () => switchYtSubTab(btn.dataset.sub));
+    });
+
+    // Player controls
+    el('btnPlayPause').addEventListener('click', togglePlayPause);
+    el('stageQuickPlayBtn').addEventListener('click', () => playTrack(state.currentTrack, state.currentQueue));
+    el('ytErrRetryBtn').addEventListener('click', () => {
+      ytPlayer = null;
+      if (state.currentTrack) playTrack(state.currentTrack, state.currentQueue);
+    });
+    el('ytErrNextBtn').addEventListener('click', () => {
+      hideYtError();
+      playNext();
+    });
+    el('ytErrRadioBtn').addEventListener('click', () => {
+      hideYtError();
+      switchCategory('radio');
+    });
+    el('btnNext').addEventListener('click', playNext);
+    el('btnPrev').addEventListener('click', playPrev);
+    el('btnStopAll').addEventListener('click', () => {
+      stopAllEngines();
+      showToast('Đã dừng phát');
+    });
+    el('btnLikeCurrent').addEventListener('click', () => {
+      if (state.currentTrack) toggleFavorite(state.currentTrack.id);
+    });
+
+    // Toggles
+    el('btnBgPlay').addEventListener('click', () => {
+      state.bgPlay = !state.bgPlay;
+      el('btnBgPlay').classList.toggle('pill-active', state.bgPlay);
+      el('btnBgPlay').classList.toggle('pill-idle', !state.bgPlay);
+      el('bgPlayLabel').textContent = state.bgPlay ? 'Chạy nền thoát app: BẬT' : 'Chạy nền thoát app: TẮT';
+      showToast(state.bgPlay ? 'Đã bật điều khiển chạy nền' : 'Đã tắt điều khiển chạy nền');
+    });
+
+    el('btnRepeat').addEventListener('click', () => {
+      state.repeatMode = (state.repeatMode + 1) % 3;
+      const labels = ['Lặp bài', 'Lặp 1 bài: BẬT', 'Lặp danh sách: BẬT'];
+      el('repeatLabel').textContent = labels[state.repeatMode];
+      el('btnRepeat').classList.toggle('pill-active', state.repeatMode > 0);
+      el('btnRepeat').classList.toggle('pill-idle', state.repeatMode === 0);
+    });
+
+    el('btnShuffle').addEventListener('click', () => {
+      state.shuffle = !state.shuffle;
+      el('btnShuffle').classList.toggle('pill-active', state.shuffle);
+      el('btnShuffle').classList.toggle('pill-idle', !state.shuffle);
+      showToast(state.shuffle ? 'Đã bật phát trộn bài' : 'Đã tắt trộn bài');
+    });
+
+    el('btnWakeLock').addEventListener('click', toggleWakeLock);
+
+    // Volume & Mute
+    el('volumeSlider').addEventListener('input', (e) => {
+      state.muted = false;
+      applyVolume(e.target.value);
+    });
+    el('headerMuteBtn').addEventListener('click', () => {
+      state.muted = !state.muted;
+      applyVolume(state.volume);
+      showToast(state.muted ? 'Đã tắt tiếng' : 'Đã bật tiếng');
+    });
+
+    // Sleep timer buttons
+    document.querySelectorAll('.sleep-btn').forEach(btn => {
+      btn.addEventListener('click', () => setSleepTimer(Number(btn.dataset.sleep)));
+    });
+
+    // Search & Direct YouTube Link Paste
+    el('searchForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const raw = el('searchInput').value.trim();
+      const ytId = extractYoutubeId(raw);
+      if (ytId) {
+        let existing = findTrackById(ytId);
+        if (!existing) {
+          existing = {
+            id: ytId,
+            title: 'Video YouTube (' + ytId + ')',
+            artist: 'Phát trực tiếp từ link YouTube',
+            duration: 'Trực tiếp',
+            genre: 'Tự thêm',
+            type: 'yt'
+          };
+          state.customTracks.unshift(existing);
+          saveStore('customTracks', state.customTracks);
+        }
+        state.searchQuery = '';
+        state.activeGenre = '';
+        el('searchInput').value = '';
+        playTrack(existing, [...state.customTracks, ...YOUTUBE_TRACKS]);
+        showToast('Đang phát video YouTube trực tiếp trong ứng dụng');
+        return;
+      }
+      state.searchQuery = raw;
+      state.activeGenre = '';
+      updateGenreChipsUI();
+      renderYoutubeTracks();
+    });
+
+    el('searchInput').addEventListener('input', (e) => {
+      state.searchQuery = e.target.value;
+      if (state.searchQuery.trim()) {
+        state.activeGenre = '';
+        updateGenreChipsUI();
+      }
+      renderYoutubeTracks();
+    });
+
+    function updateGenreChipsUI() {
+      document.querySelectorAll('.genre-chip').forEach(c => {
+        const active = c.dataset.genre === state.activeGenre;
+        c.classList.toggle('pill-active', active);
+        c.classList.toggle('pill-idle', !active);
+      });
+    }
+
+    document.querySelectorAll('.genre-chip').forEach(chip => {
+      chip.addEventListener('click', () => {
+        state.activeGenre = state.activeGenre === chip.dataset.genre ? '' : chip.dataset.genre;
+        state.searchQuery = '';
+        el('searchInput').value = '';
+        updateGenreChipsUI();
+        renderYoutubeTracks();
+      });
+    });
+
+    el('btnShowRecommended').addEventListener('click', () => {
+      state.activeGenre = '';
+      state.searchQuery = '';
+      el('searchInput').value = '';
+      updateGenreChipsUI();
+      renderYoutubeTracks();
+    });
+
+    // Favorites & Playlist buttons
+    el('btnPlayAllFavs').addEventListener('click', () => {
+      const favTracks = state.favorites.map(findTrackById).filter(Boolean);
+      if (favTracks.length) playTrack(favTracks[0], favTracks);
+      else showToast('Danh sách yêu thích đang trống');
+    });
+    el('btnOpenNewPlaylist').addEventListener('click', openCreatePlaylistModal);
+    el('closeModalBtn').addEventListener('click', closeModal);
+    el('playlistModal').addEventListener('click', (e) => {
+      if (e.target === el('playlistModal')) closeModal();
+    });
+
+    // Local files & drag-drop
+    el('localFileInput').addEventListener('change', (e) => handleLocalFiles(e.target.files));
+    el('movieLocalInput').addEventListener('change', (e) => handleLocalFiles(e.target.files));
+    const dz = el('localDropzone');
+    dz.addEventListener('dragover', (e) => { e.preventDefault(); dz.classList.add('bg-[var(--bg-active)]'); });
+    dz.addEventListener('dragleave', () => dz.classList.remove('bg-[var(--bg-active)]'));
+    dz.addEventListener('drop', (e) => {
+      e.preventDefault();
+      dz.classList.remove('bg-[var(--bg-active)]');
+      handleLocalFiles(e.dataTransfer.files);
+    });
+
+    // Custom Radio Stream
+    el('customRadioForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const name = el('customRadioName').value.trim() || 'Kênh Radio Tự Thêm';
+      const url = el('customRadioUrl').value.trim();
+      if (!url) return;
+      const st = { id: 'rad_' + Date.now(), title: name, artist: 'Luồng trực tiếp tự thêm', streamUrl: url, type: 'radio' };
+      state.customRadios.unshift(st);
+      saveStore('customRadios', state.customRadios);
+      el('customRadioName').value = '';
+      el('customRadioUrl').value = '';
+      renderRadio();
+      playTrack(st, [...state.customRadios, ...DEFAULT_RADIO_STATIONS]);
+      showToast(`Đã thêm và phát "${name}"`);
+    });
+
+    // Custom TV / IPTV / YouTube Live
+    el('customTvForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const url = el('customTvUrl').value.trim();
+      if (!url) return;
+      const ytId = extractYoutubeId(url);
+      if (ytId) {
+        const item = { id: ytId, title: 'Kênh Tivi / Live (' + ytId + ')', artist: 'Phát trực tiếp trong ứng dụng', type: 'yt' };
+        playTrack(item, TV_ITEMS);
+        el('customTvUrl').value = '';
+        showToast('Đang phát kênh trực tiếp');
+        return;
+      }
+      const item = { id: 'tv_' + Date.now(), title: 'Kênh IPTV Trực Tiếp', artist: url, streamUrl: url, type: 'hlsVideo' };
+      playTrack(item, TV_ITEMS);
+      el('customTvUrl').value = '';
+      showToast('Đang kết nối luồng IPTV trực tiếp');
+    });
+
+    // Theme & Screensaver
+    el('headerThemeBtn').addEventListener('click', () => applyTheme(!state.darkMode));
+    el('sidebarThemeBtn').addEventListener('click', () => applyTheme(!state.darkMode));
+
+    function openScreensaver() {
+      el('screensaverOverlay').classList.remove('hidden');
+      el('screensaverOverlay').classList.add('flex');
+    }
+    function closeScreensaver() {
+      el('screensaverOverlay').classList.add('hidden');
+      el('screensaverOverlay').classList.remove('flex');
+    }
+    el('headerScreensaverBtn').addEventListener('click', openScreensaver);
+    el('sidebarScreensaverBtn').addEventListener('click', () => { closeMobileSidebar(); openScreensaver(); });
+    el('exitScreensaverBtn').addEventListener('click', closeScreensaver);
+    el('ssPrev').addEventListener('click', playPrev);
+    el('ssPlayPause').addEventListener('click', togglePlayPause);
+    el('ssNext').addEventListener('click', playNext);
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        closeScreensaver();
+        closeModal();
+      }
+    });
+
+    // Initial boot
+    applyTheme(state.darkMode);
+    applyVolume(state.volume);
+    updateLikeCurrentButton();
+    renderAllLists();
+    updateClocks();
+    setInterval(updateClocks, 1000);
+    startVisualizer();
+  </script>
+</body>
+</html>
