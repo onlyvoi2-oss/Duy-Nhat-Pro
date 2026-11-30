@@ -129,9 +129,44 @@
     .eq-bar-1 { animation: eqBar 0.7s ease-in-out infinite; }
     .eq-bar-2 { animation: eqBar 0.55s ease-in-out 0.15s infinite; }
     .eq-bar-3 { animation: eqBar 0.8s ease-in-out 0.3s infinite; }
+
+    @keyframes marqueeScroll {
+      0% { transform: translateX(0%); }
+      100% { transform: translateX(-50%); }
+    }
+    .marquee-track {
+      display: flex;
+      width: max-content;
+      animation: marqueeScroll 22s linear infinite;
+    }
+    .marquee-wrap:hover .marquee-track {
+      animation-play-state: paused;
+    }
   </style>
 </head>
 <body class="min-h-screen flex flex-col overflow-x-hidden">
+
+  <!-- Top Continuous Scrolling Marquee Banner -->
+  <div class="marquee-wrap sticky top-0 z-50 w-full overflow-hidden bg-gradient-to-r from-emerald-600 via-teal-600 to-emerald-600 text-white py-1.5 shadow-xs border-b border-emerald-500/40 select-none">
+    <div class="marquee-track text-xs sm:text-sm font-bold tracking-wide">
+      <div class="flex items-center shrink-0">
+        <span class="px-8">✦ Duy Nhất Pro 0985443930</span>
+        <span class="px-8">✦ Duy Nhất Pro 0985443930</span>
+        <span class="px-8">✦ Duy Nhất Pro 0985443930</span>
+        <span class="px-8">✦ Duy Nhất Pro 0985443930</span>
+        <span class="px-8">✦ Duy Nhất Pro 0985443930</span>
+        <span class="px-8">✦ Duy Nhất Pro 0985443930</span>
+      </div>
+      <div class="flex items-center shrink-0" aria-hidden="true">
+        <span class="px-8">✦ Duy Nhất Pro 0985443930</span>
+        <span class="px-8">✦ Duy Nhất Pro 0985443930</span>
+        <span class="px-8">✦ Duy Nhất Pro 0985443930</span>
+        <span class="px-8">✦ Duy Nhất Pro 0985443930</span>
+        <span class="px-8">✦ Duy Nhất Pro 0985443930</span>
+        <span class="px-8">✦ Duy Nhất Pro 0985443930</span>
+      </div>
+    </div>
+  </div>
 
   <!-- Mobile Sidebar Backdrop -->
   <div id="sidebarBackdrop" class="fixed inset-0 bg-slate-950/50 backdrop-blur-xs z-40 hidden lg:hidden"></div>
@@ -224,7 +259,7 @@
     <!-- Right Main Wrapper -->
     <div class="flex-1 flex flex-col min-w-0">
       <!-- Top Header -->
-      <header class="sticky top-0 z-30 surface-card border-t-0 border-l-0 border-r-0 px-4 sm:px-6 py-3 flex items-center justify-between gap-3">
+      <header class="sticky top-8 z-30 surface-card border-t-0 border-l-0 border-r-0 px-4 sm:px-6 py-3 flex items-center justify-between gap-3">
         <div class="flex items-center gap-3 min-w-0">
           <button id="openSidebarBtn" class="lg:hidden p-2 rounded-xl subtle-bg text-[var(--text-main)]" aria-label="Mở menu">
             <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/></svg>
@@ -536,26 +571,84 @@
         <section id="panelYtMusic" class="hidden space-y-3.5">
           <div class="flex flex-wrap items-center justify-between gap-2">
             <div>
-              <h3 class="text-sm font-bold flex items-center gap-1.5"><span>🎧</span><span>YouTube Music — Phát Playlist & Bài Hát Trực Tiếp</span></h3>
-              <p class="text-xs text-[var(--text-muted)]">Dán link <strong>music.youtube.com</strong> (bài hát hoặc playlist) để nghe liên tục ngay trong ứng dụng, không mở trang ngoài.</p>
+              <h3 class="text-sm font-bold flex items-center gap-1.5"><span>🎧</span><span>YouTube Music — Nghe Nhạc, Playlist & Đồng Bộ</span></h3>
+              <p class="text-xs text-[var(--text-muted)]">Dán link <strong>music.youtube.com</strong> (bài hát hoặc playlist), lưu Yêu thích, tạo Danh sách phát và đồng bộ đa thiết bị.</p>
             </div>
           </div>
 
-          <form id="ytMusicForm" class="flex flex-wrap sm:flex-nowrap gap-2">
-            <input id="ytMusicNameInput" type="text" placeholder="Tên gợi nhớ (không bắt buộc)" class="w-full sm:w-48 px-3 py-2.5 rounded-xl surface-card text-xs focus:outline-none focus:border-emerald-500" />
-            <input id="ytMusicUrlInput" type="text" placeholder="Dán link music.youtube.com/watch?v=... hoặc playlist?list=..." class="flex-1 min-w-0 px-3.5 py-2.5 rounded-xl surface-card text-xs focus:outline-none focus:border-emerald-500" />
-            <button type="submit" class="px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold shrink-0 transition">▶ Phát & Lưu</button>
-          </form>
-
-          <div class="flex flex-wrap items-center gap-2" id="ytmFilterChips">
-            <button data-ytm-cat="all" class="ytm-chip pill-active px-3 py-1.5 rounded-full text-xs font-medium transition">Tất cả</button>
-            <button data-ytm-cat="Bolero" class="ytm-chip pill-idle px-3 py-1.5 rounded-full text-xs font-medium transition">Bolero</button>
-            <button data-ytm-cat="V-Pop & Chill" class="ytm-chip pill-idle px-3 py-1.5 rounded-full text-xs font-medium transition">V-Pop & Chill</button>
-            <button data-ytm-cat="Nhạc Trịnh" class="ytm-chip pill-idle px-3 py-1.5 rounded-full text-xs font-medium transition">Nhạc Trịnh</button>
-            <button data-ytm-cat="Đã lưu" class="ytm-chip pill-idle px-3 py-1.5 rounded-full text-xs font-medium transition">Đã lưu của bạn</button>
+          <!-- YouTube Music 4 Sub-tabs -->
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-2" id="ytmSubTabs">
+            <button data-ytm-sub="browse" class="ytm-sub-tab pill-active px-3 py-2 rounded-xl text-xs font-semibold flex items-center justify-center gap-1.5 transition">
+              <span>🎧</span><span>Khám phá</span>
+            </button>
+            <button data-ytm-sub="favorites" class="ytm-sub-tab pill-idle px-3 py-2 rounded-xl text-xs font-semibold flex items-center justify-center gap-1.5 transition">
+              <span>❤️</span><span>Yêu thích (<span id="ytmFavCountBadge">0</span>)</span>
+            </button>
+            <button data-ytm-sub="playlists" class="ytm-sub-tab pill-idle px-3 py-2 rounded-xl text-xs font-semibold flex items-center justify-center gap-1.5 transition">
+              <span>📁</span><span>Danh sách phát (<span id="ytmPlCountBadge">1</span>)</span>
+            </button>
+            <button data-ytm-sub="sync" class="ytm-sub-tab pill-idle px-3 py-2 rounded-xl text-xs font-semibold flex items-center justify-center gap-1.5 transition">
+              <span>☁️</span><span>Đồng bộ</span>
+            </button>
           </div>
 
-          <div id="ytMusicList" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5"></div>
+          <!-- YTM Sub-view 1: Khám phá -->
+          <div id="ytmViewBrowse" class="space-y-3">
+            <form id="ytMusicForm" class="flex flex-wrap sm:flex-nowrap gap-2">
+              <input id="ytMusicNameInput" type="text" placeholder="Tên gợi nhớ (không bắt buộc)" class="w-full sm:w-48 px-3 py-2.5 rounded-xl surface-card text-xs focus:outline-none focus:border-emerald-500" />
+              <input id="ytMusicUrlInput" type="text" placeholder="Dán link music.youtube.com/watch?v=... hoặc playlist?list=..." class="flex-1 min-w-0 px-3.5 py-2.5 rounded-xl surface-card text-xs focus:outline-none focus:border-emerald-500" />
+              <button type="submit" class="px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold shrink-0 transition">▶ Phát & Lưu</button>
+            </form>
+
+            <div class="flex flex-wrap items-center gap-2" id="ytmFilterChips">
+              <button data-ytm-cat="all" class="ytm-chip pill-active px-3 py-1.5 rounded-full text-xs font-medium transition">Tất cả</button>
+              <button data-ytm-cat="Bolero" class="ytm-chip pill-idle px-3 py-1.5 rounded-full text-xs font-medium transition">Bolero</button>
+              <button data-ytm-cat="V-Pop & Chill" class="ytm-chip pill-idle px-3 py-1.5 rounded-full text-xs font-medium transition">V-Pop & Chill</button>
+              <button data-ytm-cat="Nhạc Trịnh" class="ytm-chip pill-idle px-3 py-1.5 rounded-full text-xs font-medium transition">Nhạc Trịnh</button>
+              <button data-ytm-cat="Đã lưu" class="ytm-chip pill-idle px-3 py-1.5 rounded-full text-xs font-medium transition">Đã lưu của bạn</button>
+            </div>
+
+            <div id="ytMusicList" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5"></div>
+          </div>
+
+          <!-- YTM Sub-view 2: Yêu thích -->
+          <div id="ytmViewFavorites" class="hidden space-y-3">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-bold uppercase tracking-wider text-[var(--text-muted)]">MỤC YÊU THÍCH YOUTUBE MUSIC</span>
+              <button id="btnYtmPlayAllFavs" class="px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold transition">▶ Phát tất cả</button>
+            </div>
+            <div id="ytmFavoritesList" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5"></div>
+          </div>
+
+          <!-- YTM Sub-view 3: Danh sách phát -->
+          <div id="ytmViewPlaylists" class="hidden space-y-3">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-bold uppercase tracking-wider text-[var(--text-muted)]">DANH SÁCH PHÁT CỦA BẠN</span>
+              <button id="btnYtmNewPlaylist" class="px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold transition">+ Tạo Danh Sách Phát</button>
+            </div>
+            <div id="ytmPlaylistsContainer" class="space-y-3"></div>
+          </div>
+
+          <!-- YTM Sub-view 4: Đồng bộ đa thiết bị -->
+          <div id="ytmViewSync" class="hidden space-y-3">
+            <div class="surface-card rounded-2xl p-4 space-y-3">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <div>
+                  <div class="font-bold text-sm flex items-center gap-1.5"><span>☁️</span><span>Đồng Bộ Đa Thiết Bị — YouTube Music & Thư Viện</span></div>
+                  <div id="ytmSyncStatusText" class="text-xs text-[var(--text-muted)] mt-0.5">Chưa kết nối đám mây — dữ liệu đang lưu trên thiết bị này.</div>
+                </div>
+                <button id="btnYtmOpenFullSync" class="px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold transition">Cài đặt GitHub Gist</button>
+              </div>
+              <div class="grid grid-cols-1 sm:grid-cols-3 gap-2 pt-1">
+                <button id="btnYtmQuickPush" class="px-3 py-2.5 rounded-xl subtle-bg hover:border-emerald-500 text-xs font-semibold transition">⬆ Lưu lên mây ngay</button>
+                <button id="btnYtmQuickPull" class="px-3 py-2.5 rounded-xl subtle-bg hover:border-emerald-500 text-xs font-semibold transition">⬇ Tải từ mây về</button>
+                <button id="btnYtmQuickCopyCode" class="px-3 py-2.5 rounded-xl subtle-bg hover:border-emerald-500 text-xs font-semibold transition">📋 Chép mã chuyển máy</button>
+              </div>
+              <p class="text-[11px] text-[var(--text-muted)]">
+                Mọi bài hát/playlist bạn bấm <strong>❤️ Yêu thích</strong>, thêm vào <strong>📁 Danh sách phát</strong> hoặc dán từ <strong>music.youtube.com</strong> đều được đồng bộ tự động giữa điện thoại và máy tính.
+              </p>
+            </div>
+          </div>
         </section>
 
         <!-- PANEL B: RADIO VOV & FM -->
@@ -829,6 +922,7 @@
       customTracks: loadStore('customTracks', []),
       customYtMusic: loadStore('customYtMusic', []),
       ytmFilter: 'all',
+      ytmSubTab: 'browse',
       customRadios: loadStore('customRadios', []),
       localFiles: [],            // session object URLs
       favorites: loadStore('favorites', ['wtwk70IbF1U', 'HjrvKAeAFsk']),
@@ -1530,7 +1624,7 @@
               showToast(`Bài hát đã có trong "${pl.name}"`);
             }
             closeModal();
-            renderPlaylists();
+            renderAllLists();
           }
         });
       });
@@ -1541,7 +1635,7 @@
         saveStore('playlists', state.playlists);
         showToast(`Đã tạo playlist "${name}"`);
         closeModal();
-        renderPlaylists();
+        renderAllLists();
       });
       openModal();
     }
@@ -1564,7 +1658,7 @@
         saveStore('playlists', state.playlists);
         showToast(`Đã tạo playlist "${name}"`);
         closeModal();
-        renderPlaylists();
+        renderAllLists();
       });
       openModal();
       setTimeout(() => el('newPlNameInput').focus(), 50);
@@ -1693,7 +1787,7 @@
           state.playlists = state.playlists.filter(p => p.id !== pl.id);
           saveStore('playlists', state.playlists);
           showToast(`Đã xóa playlist "${pl.name}"`);
-          renderPlaylists();
+          renderAllLists();
         });
 
         const listEl = card.querySelector('.pl-tracks');
@@ -1712,7 +1806,7 @@
                 e.stopPropagation();
                 pl.trackIds = pl.trackIds.filter(id => id !== t.id);
                 saveStore('playlists', state.playlists);
-                renderPlaylists();
+                renderAllLists();
                 return;
               }
               playTrack(t, tracks);
@@ -1749,6 +1843,51 @@
       });
     }
 
+    function buildYtmCard(item, queue) {
+      const isActive = state.currentTrack && state.currentTrack.id === item.id;
+      const isLiked = state.favorites.includes(item.id);
+      const card = document.createElement('div');
+      card.className = `track-row rounded-xl p-3.5 flex items-center justify-between gap-3 cursor-pointer ${isActive ? 'is-active' : ''}`;
+      card.innerHTML = `
+        <div class="flex items-center gap-3 min-w-0 flex-1">
+          <div class="w-10 h-10 rounded-xl flex items-center justify-center shrink-0 ${isActive ? 'bg-emerald-600 text-white' : 'bg-rose-50 text-rose-600 dark:bg-rose-950/50 dark:text-rose-300'}">
+            ${item.type === 'ytPlaylist' ? '🎧' : '🎵'}
+          </div>
+          <div class="min-w-0">
+            <div class="font-bold text-sm truncate">${escapeHtml(item.title)}</div>
+            <div class="text-xs text-[var(--text-muted)] truncate">${escapeHtml(item.artist)}</div>
+          </div>
+        </div>
+        <div class="flex items-center gap-1.5 shrink-0">
+          ${item.isCustom ? `<button class="ytm-del w-8 h-8 rounded-lg subtle-bg hover:border-rose-400 text-rose-500 flex items-center justify-center text-xs" title="Xóa">✕</button>` : ''}
+          <button class="ytm-add-pl w-8 h-8 rounded-lg subtle-bg hover:border-emerald-500 flex items-center justify-center text-xs" title="Thêm vào Danh sách phát">📁+</button>
+          <button class="ytm-like w-8 h-8 rounded-lg subtle-bg hover:border-rose-400 flex items-center justify-center text-xs" title="Yêu thích">${isLiked ? '❤️' : '♡'}</button>
+        </div>
+      `;
+      card.addEventListener('click', (e) => {
+        if (e.target.closest('.ytm-like')) {
+          e.stopPropagation();
+          toggleFavorite(item.id);
+          return;
+        }
+        if (e.target.closest('.ytm-add-pl')) {
+          e.stopPropagation();
+          openAddToPlaylistModal(item.id);
+          return;
+        }
+        if (e.target.closest('.ytm-del')) {
+          e.stopPropagation();
+          state.customYtMusic = state.customYtMusic.filter(x => x.id !== item.id);
+          saveStore('customYtMusic', state.customYtMusic);
+          showToast('Đã xóa khỏi YouTube Music');
+          renderYtMusic();
+          return;
+        }
+        playTrack(item, queue);
+      });
+      return card;
+    }
+
     function renderYtMusic() {
       const list = el('ytMusicList');
       list.innerHTML = '';
@@ -1761,47 +1900,82 @@
 
       if (!filtered.length) {
         list.innerHTML = `<div class="col-span-full surface-card rounded-xl p-6 text-center text-xs text-[var(--text-muted)]">Chưa có danh sách nào trong mục này. Hãy dán link <strong>music.youtube.com</strong> vào ô phía trên để phát và lưu lại!</div>`;
-        return;
+      } else {
+        filtered.forEach(item => list.appendChild(buildYtmCard(item, filtered)));
       }
 
-      filtered.forEach(item => {
-        const isActive = state.currentTrack && state.currentTrack.id === item.id;
-        const isLiked = state.favorites.includes(item.id);
-        const card = document.createElement('div');
-        card.className = `track-row rounded-xl p-3.5 flex items-center justify-between gap-3 cursor-pointer ${isActive ? 'is-active' : ''}`;
-        card.innerHTML = `
-          <div class="flex items-center gap-3 min-w-0 flex-1">
-            <div class="w-10 h-10 rounded-xl flex items-center justify-center shrink-0 ${isActive ? 'bg-emerald-600 text-white' : 'bg-rose-50 text-rose-600 dark:bg-rose-950/50 dark:text-rose-300'}">
-              ${item.type === 'ytPlaylist' ? '🎧' : '🎵'}
+      // Render YTM Favorites sub-view (all favorited items, prioritizing YTM)
+      const favTracks = state.favorites.map(findTrackById).filter(Boolean);
+      el('ytmFavCountBadge').textContent = favTracks.length;
+      const favContainer = el('ytmFavoritesList');
+      favContainer.innerHTML = '';
+      if (!favTracks.length) {
+        favContainer.innerHTML = `<div class="col-span-full surface-card rounded-xl p-6 text-center text-xs text-[var(--text-muted)]">Chưa có mục yêu thích nào. Nhấn ♡ ở bất kỳ bài hát hoặc playlist YouTube Music nào để lưu lại!</div>`;
+      } else {
+        favTracks.forEach(item => favContainer.appendChild(buildYtmCard(item, favTracks)));
+      }
+
+      // Render YTM Playlists sub-view
+      el('ytmPlCountBadge').textContent = state.playlists.length;
+      const plContainer = el('ytmPlaylistsContainer');
+      plContainer.innerHTML = '';
+      if (!state.playlists.length) {
+        plContainer.innerHTML = `<div class="surface-card rounded-xl p-6 text-center text-xs text-[var(--text-muted)]">Chưa có danh sách phát nào. Nhấn "+ Tạo Danh Sách Phát" để bắt đầu!</div>`;
+      } else {
+        state.playlists.forEach(pl => {
+          const tracks = pl.trackIds.map(findTrackById).filter(Boolean);
+          const card = document.createElement('div');
+          card.className = 'surface-card rounded-2xl p-4 space-y-2.5';
+          card.innerHTML = `
+            <div class="flex items-center justify-between gap-2">
+              <div>
+                <div class="font-bold text-sm">📁 ${escapeHtml(pl.name)}</div>
+                <div class="text-xs text-[var(--text-muted)]">${tracks.length} mục đã lưu</div>
+              </div>
+              <div class="flex items-center gap-1.5">
+                <button class="pl-play px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold transition">▶ Phát</button>
+                <button class="pl-del px-2.5 py-1.5 rounded-lg subtle-bg hover:border-rose-400 text-rose-600 dark:text-rose-400 text-xs font-semibold transition">Xóa</button>
+              </div>
             </div>
-            <div class="min-w-0">
-              <div class="font-bold text-sm truncate">${escapeHtml(item.title)}</div>
-              <div class="text-xs text-[var(--text-muted)] truncate">${escapeHtml(item.artist)}</div>
-            </div>
-          </div>
-          <div class="flex items-center gap-1.5 shrink-0">
-            ${item.isCustom ? `<button class="ytm-del w-8 h-8 rounded-lg subtle-bg hover:border-rose-400 text-rose-500 flex items-center justify-center text-xs" title="Xóa">✕</button>` : ''}
-            <button class="ytm-like w-8 h-8 rounded-lg subtle-bg hover:border-rose-400 flex items-center justify-center text-xs" title="Yêu thích">${isLiked ? '❤️' : '♡'}</button>
-          </div>
-        `;
-        card.addEventListener('click', (e) => {
-          if (e.target.closest('.ytm-like')) {
-            e.stopPropagation();
-            toggleFavorite(item.id);
-            return;
+            <div class="pl-tracks space-y-1.5"></div>
+          `;
+          card.querySelector('.pl-play').addEventListener('click', () => {
+            if (tracks.length) playTrack(tracks[0], tracks);
+            else showToast('Danh sách phát này chưa có bài nào');
+          });
+          card.querySelector('.pl-del').addEventListener('click', () => {
+            state.playlists = state.playlists.filter(p => p.id !== pl.id);
+            saveStore('playlists', state.playlists);
+            showToast(`Đã xóa danh sách "${pl.name}"`);
+            renderAllLists();
+          });
+          const listEl = card.querySelector('.pl-tracks');
+          if (!tracks.length) {
+            listEl.innerHTML = `<div class="text-xs text-[var(--text-muted)] italic">Chưa có mục nào — nhấn nút 📁+ trên bài hát/playlist để thêm vào đây.</div>`;
+          } else {
+            tracks.forEach(t => {
+              const row = document.createElement('div');
+              row.className = 'flex items-center justify-between gap-2 px-3 py-2 rounded-xl subtle-bg text-xs cursor-pointer hover:border-emerald-500 transition';
+              row.innerHTML = `
+                <span class="truncate font-medium">${t.type === 'ytPlaylist' ? '🎧' : '▶'} ${escapeHtml(t.title)}</span>
+                <button class="rm-item text-rose-500 hover:underline shrink-0">Bỏ</button>
+              `;
+              row.addEventListener('click', (e) => {
+                if (e.target.closest('.rm-item')) {
+                  e.stopPropagation();
+                  pl.trackIds = pl.trackIds.filter(id => id !== t.id);
+                  saveStore('playlists', state.playlists);
+                  renderAllLists();
+                  return;
+                }
+                playTrack(t, tracks);
+              });
+              listEl.appendChild(row);
+            });
           }
-          if (e.target.closest('.ytm-del')) {
-            e.stopPropagation();
-            state.customYtMusic = state.customYtMusic.filter(x => x.id !== item.id);
-            saveStore('customYtMusic', state.customYtMusic);
-            showToast('Đã xóa khỏi YouTube Music');
-            renderYtMusic();
-            return;
-          }
-          playTrack(item, filtered);
+          plContainer.appendChild(card);
         });
-        list.appendChild(card);
-      });
+      }
     }
 
     function renderRadio() {
@@ -1847,7 +2021,7 @@
       renderYoutubeTracks();
       renderYtMusic();
       renderFavorites();
-      renderPlaylists();
+      renderAllLists();
       renderLocalAndAmbient();
       renderRadio();
       renderMovies();
@@ -2254,6 +2428,42 @@
       });
     });
 
+    function switchYtmSubTab(sub) {
+      state.ytmSubTab = sub;
+      document.querySelectorAll('.ytm-sub-tab').forEach(b => {
+        const active = b.dataset.ytmSub === sub;
+        b.classList.toggle('pill-active', active);
+        b.classList.toggle('pill-idle', !active);
+      });
+      el('ytmViewBrowse').classList.toggle('hidden', sub !== 'browse');
+      el('ytmViewFavorites').classList.toggle('hidden', sub !== 'favorites');
+      el('ytmViewPlaylists').classList.toggle('hidden', sub !== 'playlists');
+      el('ytmViewSync').classList.toggle('hidden', sub !== 'sync');
+      if (sub === 'sync') updateSyncUI();
+    }
+
+    document.querySelectorAll('.ytm-sub-tab').forEach(btn => {
+      btn.addEventListener('click', () => switchYtmSubTab(btn.dataset.ytmSub));
+    });
+    el('btnYtmPlayAllFavs').addEventListener('click', () => {
+      const favTracks = state.favorites.map(findTrackById).filter(Boolean);
+      if (favTracks.length) playTrack(favTracks[0], favTracks);
+      else showToast('Mục yêu thích đang trống');
+    });
+    el('btnYtmNewPlaylist').addEventListener('click', openCreatePlaylistModal);
+    el('btnYtmOpenFullSync').addEventListener('click', openSyncModal);
+    el('btnYtmQuickPush').addEventListener('click', () => {
+      if (!state.syncToken) { openSyncModal(); return; }
+      pushToGitHubGist(false);
+    });
+    el('btnYtmQuickPull').addEventListener('click', () => {
+      if (!state.syncToken || !state.syncGistId) { openSyncModal(); return; }
+      pullFromGitHubGist(false);
+    });
+    el('btnYtmQuickCopyCode').addEventListener('click', () => {
+      el('btnCopyDataCode').click();
+    });
+
     // Custom Radio Stream
     el('customRadioForm').addEventListener('submit', (e) => {
       e.preventDefault();
@@ -2398,6 +2608,11 @@
       } else {
         el('syncStatusTitle').textContent = 'Chưa kết nối đồng bộ đám mây';
         el('syncStatusSub').textContent = 'Dữ liệu hiện lưu trên thiết bị này. Dùng Cách 1 hoặc Cách 2 để đồng bộ.';
+      }
+      if (el('ytmSyncStatusText')) {
+        el('ytmSyncStatusText').textContent = connected
+          ? `Đã kết nối GitHub Gist (${state.lastSyncAt ? 'đồng bộ lúc ' + state.lastSyncAt : 'sẵn sàng'}) · ❤️ ${state.favorites.length} yêu thích · 📁 ${state.playlists.length} danh sách phát`
+          : `Chưa kết nối đám mây · Hiện có ❤️ ${state.favorites.length} yêu thích & 📁 ${state.playlists.length} danh sách phát trên máy này.`;
       }
     }
 
