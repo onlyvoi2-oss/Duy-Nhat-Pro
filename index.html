@@ -8,13 +8,310 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-title" content="Duy Nhất Pro" />
   <link rel="manifest" href="manifest.json" />
-  <title>Duy Nhất Pro — Trung Tâm Nhạc & Giải Trí Độc Lập</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
-  <script async src="https://cdn.jsdelivr.net/npm/hls.js@1.5.15/dist/hls.min.js"></script>
+  <title>Duy Nhất Pro — Trung Tâm Nhạc & Giải Trí Độc Lập</title>  <script async src="https://cdn.jsdelivr.net/npm/hls.js@1.5.15/dist/hls.min.js"></script>
   <style>
+    /* Pre-compiled Static Utility CSS (Zero JS Runtime, Zero MutationObserver Lag) */
+    *, *::before, *::after { box-sizing: border-box; border-width: 0; border-style: solid; border-color: var(--border-soft); }
+    button, input, select { font-family: inherit; color: inherit; background: transparent; }
+    button { cursor: pointer; }
+    svg { display: block; }
+    .hidden { display: none !important; }
+    .block { display: block; }
+    .inline-block { display: inline-block; }
+    .flex { display: flex; }
+    .inline-flex { display: inline-flex; }
+    .grid { display: grid; }
+    .flex-1 { flex: 1 1 0%; }
+    .flex-col { flex-direction: column; }
+    .flex-wrap { flex-wrap: wrap; }
+    .shrink-0 { flex-shrink: 0; }
+    .items-center { align-items: center; }
+    .items-end { align-items: flex-end; }
+    .justify-between { justify-content: space-between; }
+    .justify-center { justify-content: center; }
+    .justify-end { justify-content: flex-end; }
+    .grid-cols-1 { grid-template-columns: repeat(1, minmax(0, 1fr)); }
+    .grid-cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .col-span-2 { grid-column: span 2 / span 2; }
+    .col-span-full { grid-column: 1 / -1; }
+    .gap-0\.5 { gap: 0.125rem; }
+    .gap-1\.5 { gap: 0.375rem; }
+    .gap-2 { gap: 0.5rem; }
+    .gap-2\.5 { gap: 0.625rem; }
+    .gap-3 { gap: 0.75rem; }
+    .gap-4 { gap: 1rem; }
+    .space-y-1 > :not([hidden]) ~ :not([hidden]) { margin-top: 0.25rem; }
+    .space-y-1\.5 > :not([hidden]) ~ :not([hidden]) { margin-top: 0.375rem; }
+    .space-y-2 > :not([hidden]) ~ :not([hidden]) { margin-top: 0.5rem; }
+    .space-y-2\.5 > :not([hidden]) ~ :not([hidden]) { margin-top: 0.625rem; }
+    .space-y-3 > :not([hidden]) ~ :not([hidden]) { margin-top: 0.75rem; }
+    .space-y-3\.5 > :not([hidden]) ~ :not([hidden]) { margin-top: 0.875rem; }
+    .space-y-4 > :not([hidden]) ~ :not([hidden]) { margin-top: 1rem; }
+    .-space-x-1\.5 > :not([hidden]) ~ :not([hidden]) { margin-left: -0.375rem; }
+    .relative { position: relative; }
+    .absolute { position: absolute; }
+    .fixed { position: fixed; }
+    .sticky { position: sticky; }
+    .inset-0 { inset: 0; }
+    .top-0 { top: 0; }
+    .top-8 { top: 2rem; }
+    .left-0 { left: 0; }
+    .bottom-5 { bottom: 1.25rem; }
+    .right-5 { right: 1.25rem; }
+    .z-10 { z-index: 10; }
+    .z-20 { z-index: 20; }
+    .z-30 { z-index: 30; }
+    .z-40 { z-index: 40; }
+    .z-50 { z-index: 50; }
+    .min-h-screen { min-height: 100vh; }
+    .h-screen { height: 100vh; }
+    .h-full { height: 100%; }
+    .h-1\.5 { height: 0.375rem; }
+    .h-2 { height: 0.5rem; }
+    .h-3\.5 { height: 0.875rem; }
+    .h-4 { height: 1rem; }
+    .h-5 { height: 1.25rem; }
+    .h-8 { height: 2rem; }
+    .h-9 { height: 2.25rem; }
+    .h-10 { height: 2.5rem; }
+    .h-12 { height: 3rem; }
+    .h-24 { height: 6rem; }
+    .h-36 { height: 9rem; }
+    .max-h-52 { max-height: 13rem; }
+    .max-h-\[88vh\] { max-height: 88vh; }
+    .max-h-\[90vh\] { max-height: 90vh; }
+    .w-full { width: 100%; }
+    .min-w-0 { min-width: 0; }
+    .w-1 { width: 0.25rem; }
+    .w-2 { width: 0.5rem; }
+    .w-4 { width: 1rem; }
+    .w-5 { width: 1.25rem; }
+    .w-8 { width: 2rem; }
+    .w-9 { width: 2.25rem; }
+    .w-10 { width: 2.5rem; }
+    .w-12 { width: 3rem; }
+    .w-24 { width: 6rem; }
+    .w-36 { width: 9rem; }
+    .w-64 { width: 16rem; }
+    .max-w-sm { max-width: 24rem; }
+    .max-w-md { max-width: 28rem; }
+    .max-w-lg { max-width: 32rem; }
+    .max-w-xl { max-width: 36rem; }
+    .max-w-2xl { max-width: 42rem; }
+    .max-w-3xl { max-width: 48rem; }
+    .max-w-4xl { max-width: 56rem; }
+    .max-w-5xl { max-width: 64rem; }
+    .aspect-video { aspect-ratio: 16 / 9; }
+    .mx-auto { margin-left: auto; margin-right: auto; }
+    .my-auto { margin-top: auto; margin-bottom: auto; }
+    .ml-auto { margin-left: auto; }
+    .ml-1 { margin-left: 0.25rem; }
+    .mt-0\.5 { margin-top: 0.125rem; }
+    .mt-1 { margin-top: 0.25rem; }
+    .mt-4 { margin-top: 1rem; }
+    .mt-6 { margin-top: 1.5rem; }
+    .mb-0\.5 { margin-bottom: 0.125rem; }
+    .mb-1 { margin-bottom: 0.25rem; }
+    .mb-2 { margin-bottom: 0.5rem; }
+    .mb-3 { margin-bottom: 0.75rem; }
+    .mb-4 { margin-bottom: 1rem; }
+    .mb-5 { margin-bottom: 1.25rem; }
+    .mb-6 { margin-bottom: 1.5rem; }
+    .mb-7 { margin-bottom: 1.75rem; }
+    .p-1 { padding: 0.25rem; }
+    .p-1\.5 { padding: 0.375rem; }
+    .p-2 { padding: 0.5rem; }
+    .p-3 { padding: 0.75rem; }
+    .p-3\.5 { padding: 0.875rem; }
+    .p-4 { padding: 1rem; }
+    .p-5 { padding: 1.25rem; }
+    .p-6 { padding: 1.5rem; }
+    .px-1\.5 { padding-left: 0.375rem; padding-right: 0.375rem; }
+    .px-2 { padding-left: 0.5rem; padding-right: 0.5rem; }
+    .px-2\.5 { padding-left: 0.625rem; padding-right: 0.625rem; }
+    .px-3 { padding-left: 0.75rem; padding-right: 0.75rem; }
+    .px-3\.5 { padding-left: 0.875rem; padding-right: 0.875rem; }
+    .px-4 { padding-left: 1rem; padding-right: 1rem; }
+    .px-5 { padding-left: 1.25rem; padding-right: 1.25rem; }
+    .px-8 { padding-left: 2rem; padding-right: 2rem; }
+    .py-0\.5 { padding-top: 0.125rem; padding-bottom: 0.125rem; }
+    .py-1 { padding-top: 0.25rem; padding-bottom: 0.25rem; }
+    .py-1\.5 { padding-top: 0.375rem; padding-bottom: 0.375rem; }
+    .py-2 { padding-top: 0.5rem; padding-bottom: 0.5rem; }
+    .py-2\.5 { padding-top: 0.625rem; padding-bottom: 0.625rem; }
+    .py-3 { padding-top: 0.75rem; padding-bottom: 0.75rem; }
+    .py-4 { padding-top: 1rem; padding-bottom: 1rem; }
+    .py-5 { padding-top: 1.25rem; padding-bottom: 1.25rem; }
+    .pt-1 { padding-top: 0.25rem; }
+    .pt-2 { padding-top: 0.5rem; }
+    .pt-2\.5 { padding-top: 0.625rem; }
+    .pt-4 { padding-top: 1rem; }
+    .pb-3 { padding-bottom: 0.75rem; }
+    .pb-4 { padding-bottom: 1rem; }
+    .overflow-hidden { overflow: hidden; }
+    .overflow-x-hidden { overflow-x: hidden; }
+    .overflow-y-auto { overflow-y: auto; }
+    .object-contain { object-fit: contain; }
+    .truncate { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .select-none { user-select: none; }
+    .pointer-events-none { pointer-events: none; }
+    .cursor-pointer { cursor: pointer; }
+    .opacity-0 { opacity: 0; }
+    .opacity-80 { opacity: 0.8; }
+    .opacity-100 { opacity: 1; }
+    .rounded { border-radius: 0.25rem; }
+    .rounded-md { border-radius: 0.375rem; }
+    .rounded-lg { border-radius: 0.5rem; }
+    .rounded-xl { border-radius: 0.75rem; }
+    .rounded-2xl { border-radius: 1rem; }
+    .rounded-full { border-radius: 9999px; }
+    .border { border-width: 1px; }
+    .border-2 { border-width: 2px; }
+    .border-4 { border-width: 4px; }
+    .border-t { border-top-width: 1px; }
+    .border-b { border-bottom-width: 1px; }
+    .border-t-0 { border-top-width: 0; }
+    .border-b-0 { border-bottom-width: 0; }
+    .border-l-0 { border-left-width: 0; }
+    .border-r-0 { border-right-width: 0; }
+    .border-dashed { border-style: dashed; }
+    .border-\[var\(--border-soft\)\] { border-color: var(--border-soft); }
+    .border-emerald-200 { border-color: #a7f3d0; }
+    .border-emerald-400\/60 { border-color: rgba(52, 211, 153, 0.6); }
+    .border-emerald-500\/40 { border-color: rgba(16, 185, 129, 0.4); }
+    .border-amber-500\/40 { border-color: rgba(245, 158, 11, 0.4); }
+    .border-rose-200 { border-color: #fecdd3; }
+    .border-white\/10 { border-color: rgba(255, 255, 255, 0.1); }
+    .border-white\/15 { border-color: rgba(255, 255, 255, 0.15); }
+    .border-white\/60 { border-color: rgba(255, 255, 255, 0.6); }
+    .bg-black { background-color: #000000; }
+    .bg-slate-400 { background-color: #94a3b8; }
+    .bg-slate-900 { background-color: #0f172a; }
+    .bg-slate-950 { background-color: #020617; }
+    .bg-slate-950\/50 { background-color: rgba(2, 6, 23, 0.55); }
+    .bg-slate-950\/60 { background-color: rgba(2, 6, 23, 0.65); }
+    .bg-slate-950\/92 { background-color: rgba(2, 6, 23, 0.94); }
+    .bg-emerald-50 { background-color: #ecfdf5; }
+    .bg-emerald-100 { background-color: #d1fae5; }
+    .bg-emerald-400 { background-color: #34d399; }
+    .bg-emerald-500 { background-color: #10b981; }
+    .bg-emerald-500\/20 { background-color: rgba(16, 185, 129, 0.2); }
+    .bg-emerald-600 { background-color: var(--accent); }
+    .bg-amber-500\/20 { background-color: rgba(245, 158, 11, 0.2); }
+    .bg-rose-50 { background-color: #fff1f2; }
+    .bg-rose-500\/80 { background-color: rgba(244, 63, 94, 0.85); }
+    .bg-white\/8 { background-color: rgba(255, 255, 255, 0.08); }
+    .bg-white\/10 { background-color: rgba(255, 255, 255, 0.12); }
+    .bg-gradient-to-br { background-image: linear-gradient(to bottom right, #020617, #064e3b, #020617); }
+    .text-white { color: #ffffff; }
+    .text-slate-300 { color: #cbd5e1; }
+    .text-slate-900 { color: #0f172a; }
+    .text-emerald-300 { color: #6ee7b7; }
+    .text-emerald-300\/90 { color: rgba(110, 231, 183, 0.9); }
+    .text-emerald-600 { color: var(--accent); }
+    .text-emerald-700 { color: var(--accent); }
+    .text-amber-300 { color: #fcd34d; }
+    .text-rose-500 { color: #f43f5e; }
+    .text-rose-600 { color: #e11d48; }
+    .text-\[var\(--text-main\)\] { color: var(--text-main); }
+    .text-\[var\(--text-muted\)\] { color: var(--text-muted); }
+    .text-\[10px\] { font-size: 10px; line-height: 1.2; }
+    .text-\[11px\] { font-size: 11px; line-height: 1.35; }
+    .text-xs { font-size: 0.75rem; line-height: 1rem; }
+    .text-sm { font-size: 0.875rem; line-height: 1.25rem; }
+    .text-\[15px\] { font-size: 15px; }
+    .text-base { font-size: 1rem; line-height: 1.5rem; }
+    .text-lg { font-size: 1.125rem; line-height: 1.75rem; }
+    .text-2xl { font-size: 1.5rem; line-height: 2rem; }
+    .text-6xl { font-size: 3.75rem; line-height: 1; }
+    .font-medium { font-weight: 500; }
+    .font-semibold { font-weight: 600; }
+    .font-bold { font-weight: 700; }
+    .font-extrabold { font-weight: 800; }
+    .italic { font-style: italic; }
+    .uppercase { text-transform: uppercase; }
+    .text-left { text-align: left; }
+    .text-center { text-align: center; }
+    .text-right { text-align: right; }
+    .tabular-nums { font-variant-numeric: tabular-nums; }
+    .leading-none { line-height: 1; }
+    .leading-tight { line-height: 1.25; }
+    .leading-snug { line-height: 1.375; }
+    .leading-relaxed { line-height: 1.625; }
+    .tracking-tight { letter-spacing: -0.025em; }
+    .tracking-wide { letter-spacing: 0.025em; }
+    .tracking-wider { letter-spacing: 0.05em; }
+    .tracking-\[0\.28em\] { letter-spacing: 0.28em; }
+    .shadow-xs { box-shadow: 0 1px 2px rgba(0,0,0,0.05); }
+    .shadow-sm { box-shadow: 0 1px 3px rgba(0,0,0,0.08); }
+    .shadow-md { box-shadow: 0 4px 10px rgba(0,0,0,0.1); }
+    .shadow-lg { box-shadow: 0 8px 20px rgba(0,0,0,0.14); }
+    .shadow-xl { box-shadow: 0 14px 28px rgba(0,0,0,0.2); }
+    .shadow-2xl { box-shadow: 0 20px 40px rgba(0,0,0,0.3); }
+    .shadow-inner { box-shadow: inset 0 2px 4px rgba(0,0,0,0.15); }
+    .drop-shadow-lg { filter: drop-shadow(0 6px 12px rgba(0,0,0,0.35)); }
+    .transform { transform: translateZ(0); }
+    .-translate-x-full { transform: translateX(-100%); }
+    .transition { transition: opacity 0.15s ease, border-color 0.15s ease, background-color 0.15s ease; }
+    .transition-opacity { transition: opacity 0.18s ease; }
+    .transition-transform { transition: transform 0.2s ease; }
+    .hover\:border-emerald-500:hover { border-color: var(--accent-light); }
+    .hover\:border-rose-400:hover { border-color: #fb7185; }
+    .hover\:bg-emerald-700:hover { filter: brightness(0.92); }
+    .hover\:bg-emerald-500:hover { filter: brightness(1.08); }
+    .hover\:bg-emerald-100:hover { background-color: #d1fae5; }
+    .hover\:bg-rose-100:hover { background-color: #ffe4e6; }
+    .hover\:bg-rose-500:hover { background-color: #f43f5e; }
+    .hover\:bg-white\/20:hover { background-color: rgba(255,255,255,0.2); }
+    .hover\:bg-white\/25:hover { background-color: rgba(255,255,255,0.25); }
+    .hover\:bg-\[var\(--bg-subtle\)\]:hover { background-color: var(--bg-subtle); }
+    .hover\:bg-\[var\(--bg-active\)\]:hover { background-color: var(--bg-active); }
+    .hover\:underline:hover { text-decoration: underline; }
+    .focus\:outline-none:focus { outline: none; }
+    .focus\:border-emerald-500:focus { border-color: var(--accent-light); }
+    html.dark .dark\:bg-emerald-900\/50 { background-color: rgba(var(--accent-rgb), 0.24); }
+    html.dark .dark\:bg-emerald-950\/50 { background-color: rgba(var(--accent-rgb), 0.18); }
+    html.dark .dark\:bg-emerald-950\/60 { background-color: rgba(var(--accent-rgb), 0.2); }
+    html.dark .dark\:bg-rose-950\/40 { background-color: rgba(136, 19, 55, 0.35); }
+    html.dark .dark\:bg-rose-950\/50 { background-color: rgba(136, 19, 55, 0.45); }
+    html.dark .dark\:border-emerald-800\/60 { border-color: rgba(var(--accent-rgb), 0.4); }
+    html.dark .dark\:border-rose-800\/60 { border-color: rgba(159, 18, 57, 0.55); }
+    html.dark .dark\:text-emerald-300 { color: var(--accent-light); }
+    html.dark .dark\:text-emerald-400 { color: var(--accent-light); }
+    html.dark .dark\:text-rose-300 { color: #fda4af; }
+    html.dark .dark\:text-rose-400 { color: #fb7185; }
+    @media (min-width: 640px) {
+      .sm\:inline { display: inline !important; }
+      .sm\:flex-nowrap { flex-wrap: nowrap; }
+      .sm\:grid-cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .sm\:grid-cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      .sm\:grid-cols-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+      .sm\:col-span-1 { grid-column: span 1 / span 1; }
+      .sm\:p-8 { padding: 2rem; }
+      .sm\:px-6 { padding-left: 1.5rem; padding-right: 1.5rem; }
+      .sm\:w-14 { width: 3.5rem; }
+      .sm\:h-14 { height: 3.5rem; }
+      .sm\:w-28 { width: 7rem; }
+      .sm\:h-28 { height: 7rem; }
+      .sm\:w-44 { width: 11rem; }
+      .sm\:h-44 { height: 11rem; }
+      .sm\:w-48 { width: 12rem; }
+      .sm\:text-sm { font-size: 0.875rem; }
+      .sm\:text-base { font-size: 1rem; }
+      .sm\:text-lg { font-size: 1.125rem; }
+      .sm\:text-xl { font-size: 1.25rem; }
+      .sm\:text-8xl { font-size: 5.5rem; line-height: 1; }
+    }
+    @media (min-width: 768px) {
+      .md\:inline { display: inline !important; }
+    }
+    @media (min-width: 1024px) {
+      .lg\:hidden { display: none !important; }
+      .lg\:sticky { position: sticky; }
+      .lg\:translate-x-0 { transform: translateX(0) !important; }
+      .lg\:grid-cols-5 { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+    }
+
     :root {
       --bg-page: #edf7f5;
       --bg-surface: #ffffff;
@@ -37,7 +334,7 @@
       background-color: var(--bg-page);
       color: var(--text-main);
       margin: 0;
-      transition: background-color 0.25s ease, color 0.25s ease;
+      
     }
     .surface-card {
       background-color: var(--bg-surface);
@@ -51,11 +348,11 @@
     .track-row {
       background-color: var(--bg-surface);
       border: 1px solid var(--border-soft);
-      transition: all 0.18s ease;
+      transition: border-color 0.12s ease;
     }
     .track-row:hover {
       border-color: #6ee7b7;
-      transform: translateY(-1px);
+      
     }
     .track-row.is-active {
       background-color: var(--bg-active);
@@ -137,7 +434,7 @@
     .marquee-track {
       display: flex;
       width: max-content;
-      animation: marqueeScroll 22s linear infinite;
+      animation: marqueeScroll 22s linear infinite; will-change: transform;
     }
     .marquee-wrap:hover .marquee-track {
       animation-play-state: paused;
@@ -179,7 +476,7 @@
   </div>
 
   <!-- Mobile Sidebar Backdrop -->
-  <div id="sidebarBackdrop" class="fixed inset-0 bg-slate-950/50 backdrop-blur-xs z-40 hidden lg:hidden"></div>
+  <div id="sidebarBackdrop" class="fixed inset-0 bg-slate-950/50 z-40 hidden lg:hidden"></div>
 
   <div class="flex min-h-screen w-full">
     <!-- Left Sidebar -->
@@ -313,7 +610,7 @@
             <!-- YouTube Stage -->
             <div id="ytStage" class="w-full h-full hidden relative">
               <div id="ytPlayerMount" class="w-full h-full"></div>
-              <div id="ytErrorBanner" class="hidden absolute inset-0 z-20 bg-slate-950/92 backdrop-blur-sm flex-col items-center justify-center p-5 text-center space-y-3">
+              <div id="ytErrorBanner" class="hidden absolute inset-0 z-20 bg-slate-950/92 flex-col items-center justify-center p-5 text-center space-y-3">
                 <div class="px-3 py-1 rounded-full bg-amber-500/20 text-amber-300 border border-amber-500/40 text-[11px] font-bold">
                   Thông báo trình phát YouTube
                 </div>
@@ -350,7 +647,7 @@
                 <button id="stageQuickPlayBtn" class="px-5 py-2.5 rounded-full bg-emerald-600 hover:bg-emerald-500 text-white text-xs sm:text-sm font-semibold shadow-lg flex items-center gap-2 transition mb-3">
                   <span>▶</span><span>Phát ngay bài đang chọn</span>
                 </button>
-                <div id="stageStatusPill" class="hidden items-center gap-2 px-3 py-1 rounded-full bg-white/10 text-emerald-300 text-xs font-medium backdrop-blur-sm">
+                <div id="stageStatusPill" class="hidden items-center gap-2 px-3 py-1 rounded-full bg-white/10 text-emerald-300 text-xs font-medium">
                   <span class="w-2 h-2 rounded-full bg-emerald-400 live-dot"></span>
                   <span id="stageStatusText">Đang kết nối...</span>
                 </div>
@@ -723,7 +1020,7 @@
 
     <!-- Top Bar inside Screensaver -->
     <div class="relative z-10 w-full max-w-4xl flex flex-wrap items-center justify-between gap-2">
-      <div class="px-3 py-1.5 rounded-full bg-white/10 backdrop-blur-md text-[11px] font-bold tracking-wider text-emerald-300 border border-white/15">
+      <div class="px-3 py-1.5 rounded-full bg-white/10 text-[11px] font-bold tracking-wider text-emerald-300 border border-white/15">
         ✦ Duy Nhất 039. 7777. 001
       </div>
       <div class="flex items-center gap-2">
@@ -756,7 +1053,7 @@
       <div id="ssDate" class="text-slate-300 text-sm sm:text-base font-medium mb-7">--</div>
 
       <!-- Now Playing Card -->
-      <div class="w-full max-w-md p-4 rounded-2xl bg-white/8 border border-white/15 backdrop-blur-md space-y-3 shadow-xl">
+      <div class="w-full max-w-md p-4 rounded-2xl bg-white/8 border border-white/15 space-y-3 shadow-xl">
         <div class="flex items-center justify-center gap-2 text-xs text-emerald-300 font-semibold uppercase tracking-wider">
           <span class="w-2 h-2 rounded-full bg-emerald-400 live-dot"></span>
           <span id="ssPlayStateLabel">Đang phát</span>
@@ -781,7 +1078,7 @@
   </div>
 
   <!-- Modal: Create Playlist / Add to Playlist -->
-  <div id="playlistModal" class="fixed inset-0 z-50 bg-slate-950/60 backdrop-blur-xs hidden items-center justify-center p-4">
+  <div id="playlistModal" class="fixed inset-0 z-50 bg-slate-950/60 hidden items-center justify-center p-4">
     <div class="surface-card rounded-2xl max-w-md w-full p-5 space-y-4 shadow-xl">
       <div class="flex items-center justify-between">
         <h3 id="modalTitle" class="font-bold text-base">Thêm vào Playlist</h3>
@@ -792,7 +1089,7 @@
   </div>
 
   <!-- Modal: Multi-Device Sync (GitHub Gist Cloud + Sync Code + JSON Backup) -->
-  <div id="syncModal" class="fixed inset-0 z-50 bg-slate-950/60 backdrop-blur-xs hidden items-center justify-center p-4">
+  <div id="syncModal" class="fixed inset-0 z-50 bg-slate-950/60 hidden items-center justify-center p-4">
     <div class="surface-card rounded-2xl max-w-lg w-full max-h-[90vh] overflow-y-auto p-5 space-y-4 shadow-2xl">
       <div class="flex items-center justify-between border-b border-[var(--border-soft)] pb-3">
         <div>
@@ -860,7 +1157,7 @@
   </div>
 
   <!-- Modal: 10 Theme Switcher -->
-  <div id="themeModal" class="fixed inset-0 z-50 bg-slate-950/60 backdrop-blur-xs hidden items-center justify-center p-4">
+  <div id="themeModal" class="fixed inset-0 z-50 bg-slate-950/60 hidden items-center justify-center p-4">
     <div class="surface-card rounded-2xl max-w-2xl w-full max-h-[88vh] overflow-y-auto p-5 space-y-4 shadow-2xl">
       <div class="flex items-center justify-between border-b border-[var(--border-soft)] pb-3">
         <div>
@@ -1025,6 +1322,7 @@
     // Media engine handles
     let ytPlayer = null;
     let ytReady = false;
+    let ytPlayerReady = false;
     let pendingYtId = null;
     let hlsInstance = null;
     let audioCtx = null;
@@ -1164,6 +1462,7 @@
 
     function destroyYouTubePlayer() {
       pendingYtId = null;
+      ytPlayerReady = false;
       if (ytPlayer) {
         try { ytPlayer.stopVideo && ytPlayer.stopVideo(); } catch (e) {}
         try { ytPlayer.destroy && ytPlayer.destroy(); } catch (e) {}
@@ -1180,6 +1479,7 @@
         ytPlayer = new YT.Player('ytIframeEl', {
           events: {
             onReady: (e) => {
+              ytPlayerReady = true;
               try { e.target.setVolume(state.muted ? 0 : state.volume); } catch (err) {}
             },
             onStateChange: (e) => {
@@ -1199,18 +1499,35 @@
         });
       } catch (err) {
         ytPlayer = null;
+        ytPlayerReady = false;
       }
     }
 
     function mountYouTubePlayer(videoId, autoplay, playlistId) {
-      // Strictly destroy any previous YouTube player/iframe so two songs can NEVER overlap
-      destroyYouTubePlayer();
-
       el('ytStage').classList.remove('hidden');
       el('audioStage').classList.add('hidden');
       el('localVideoEl').classList.add('hidden');
       hideYtError();
 
+      // INSTANT WARM SWITCH: reuse existing YouTube player without reloading iframe!
+      if (ytPlayer && ytPlayerReady && document.getElementById('ytIframeEl')) {
+        try {
+          ytPlayer.setVolume(state.muted ? 0 : state.volume);
+          if (playlistId && typeof ytPlayer.loadPlaylist === 'function') {
+            ytPlayer.loadPlaylist({ list: playlistId, listType: 'playlist', index: 0 });
+            return;
+          }
+          if (videoId && typeof ytPlayer.loadVideoById === 'function') {
+            ytPlayer.loadVideoById(videoId);
+            return;
+          }
+        } catch (err) {
+          // Fallback to clean mount if reuse fails
+        }
+      }
+
+      // Cold start (first YouTube play or after switching away from Radio/Local)
+      destroyYouTubePlayer();
       const embedUrl = buildYouTubeEmbedUrl(videoId, autoplay, playlistId);
       el('ytPlayerMount').innerHTML = `<iframe id="ytIframeEl" class="w-full h-full" src="${embedUrl}" title="Duy Nhất Pro YouTube Player" frameborder="0" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>`;
 
@@ -1342,7 +1659,11 @@
             ctx.fillRect(i * barW + barW * 0.2, h - barH, barW * 0.6, barH);
           }
         }
-        vizAnimId = requestAnimationFrame(draw);
+        if (state.isPlaying) {
+          vizAnimId = requestAnimationFrame(draw);
+        } else {
+          vizAnimId = null;
+        }
       }
       vizAnimId = requestAnimationFrame(draw);
     }
@@ -1350,9 +1671,11 @@
     // =========================================================================
     // 7. UNIFIED PLAYBACK ENGINE
     // =========================================================================
-    function stopAllEngines(resetToIdleStage = false) {
-      // Completely destroy YouTube player & remove iframe from DOM so nothing ever plays invisibly
-      destroyYouTubePlayer();
+    function stopAllEngines(resetToIdleStage = false, keepWarmYt = false) {
+      // Destroy YouTube iframe completely whenever stopping or switching to non-YouTube source
+      if (!keepWarmYt) {
+        destroyYouTubePlayer();
+      }
       // Stop HLS / HTML5 Audio
       if (hlsInstance) {
         try { hlsInstance.destroy(); } catch (e) {}
@@ -1382,9 +1705,17 @@
       }
     }
 
+    function updateActiveTrackHighlight() {
+      const curId = state.currentTrack && state.currentTrack.id;
+      document.querySelectorAll('.track-row[data-track-id]').forEach(row => {
+        row.classList.toggle('is-active', row.dataset.trackId === curId);
+      });
+    }
+
     function playTrack(track, queue) {
       if (!track) return;
-      stopAllEngines();
+      const isNextYt = (track.type === 'yt' || track.type === 'ytPlaylist');
+      stopAllEngines(false, isNextYt);
 
       state.currentTrack = track;
       if (Array.isArray(queue) && queue.length) {
@@ -1505,7 +1836,7 @@
         startVisualizer();
       }
 
-      renderAllLists();
+      updateActiveTrackHighlight();
     }
 
     function togglePlayPause() {
@@ -1780,6 +2111,7 @@
       const isLiked = state.favorites.includes(track.id);
       const div = document.createElement('div');
       div.className = `track-row rounded-xl px-3.5 py-2.5 flex items-center justify-between gap-3 cursor-pointer ${isActive ? 'is-active' : ''}`;
+      div.dataset.trackId = track.id;
       div.innerHTML = `
         <div class="flex items-center gap-3 min-w-0 flex-1">
           <div class="w-9 h-9 rounded-lg flex items-center justify-center shrink-0 ${isActive ? 'bg-emerald-600 text-white' : 'bg-emerald-50 text-emerald-700 dark:bg-emerald-950/60 dark:text-emerald-300'}">
@@ -1929,6 +2261,7 @@
         const isActive = state.currentTrack && state.currentTrack.id === t.id;
         const btn = document.createElement('button');
         btn.className = `track-row rounded-xl p-3 text-left transition ${isActive ? 'is-active' : ''}`;
+        btn.dataset.trackId = t.id;
         btn.innerHTML = `
           <div class="font-semibold text-xs mb-0.5">${isActive && state.isPlaying ? '🔊' : '🌿'} ${escapeHtml(t.title)}</div>
           <div class="text-[11px] text-[var(--text-muted)]">${escapeHtml(t.artist)}</div>
@@ -1943,6 +2276,7 @@
       const isLiked = state.favorites.includes(item.id);
       const card = document.createElement('div');
       card.className = `track-row rounded-xl p-3.5 flex items-center justify-between gap-3 cursor-pointer ${isActive ? 'is-active' : ''}`;
+      card.dataset.trackId = item.id;
       card.innerHTML = `
         <div class="flex items-center gap-3 min-w-0 flex-1">
           <div class="w-10 h-10 rounded-xl flex items-center justify-center shrink-0 ${isActive ? 'bg-emerald-600 text-white' : 'bg-rose-50 text-rose-600 dark:bg-rose-950/50 dark:text-rose-300'}">
@@ -2081,6 +2415,7 @@
         const isActive = state.currentTrack && state.currentTrack.id === st.id;
         const card = document.createElement('div');
         card.className = `track-row rounded-xl p-3.5 flex items-center justify-between gap-3 cursor-pointer ${isActive ? 'is-active' : ''}`;
+        card.dataset.trackId = st.id;
         card.innerHTML = `
           <div class="flex items-center gap-3 min-w-0">
             <div class="w-10 h-10 rounded-xl flex items-center justify-center shrink-0 ${isActive ? 'bg-emerald-600 text-white' : 'bg-emerald-50 text-emerald-700 dark:bg-emerald-950/60 dark:text-emerald-300'}">
@@ -2113,14 +2448,20 @@
     }
 
     function renderAllLists() {
-      renderYoutubeTracks();
-      renderYtMusic();
-      renderFavorites();
-      renderAllLists();
-      renderLocalAndAmbient();
-      renderRadio();
-      renderMovies();
-      renderTv();
+      if (state.activeCategory === 'youtube') {
+        if (state.ytSubTab === 'search') renderYoutubeTracks();
+        else if (state.ytSubTab === 'favorites') renderFavorites();
+        else if (state.ytSubTab === 'playlists') renderPlaylists();
+        else if (state.ytSubTab === 'local') renderLocalAndAmbient();
+      } else if (state.activeCategory === 'ytmusic') {
+        renderYtMusic();
+      } else if (state.activeCategory === 'radio') {
+        renderRadio();
+      } else if (state.activeCategory === 'movies') {
+        renderMovies();
+      } else if (state.activeCategory === 'tv') {
+        renderTv();
+      }
     }
 
     // =========================================================================
@@ -2146,6 +2487,7 @@
       el('panelRadio').classList.toggle('hidden', cat !== 'radio');
       el('panelMovies').classList.toggle('hidden', cat !== 'movies');
       el('panelTv').classList.toggle('hidden', cat !== 'tv');
+      renderAllLists();
       closeMobileSidebar();
     }
 
@@ -2690,6 +3032,7 @@
       el('ytmViewPlaylists').classList.toggle('hidden', sub !== 'playlists');
       el('ytmViewSync').classList.toggle('hidden', sub !== 'sync');
       if (sub === 'sync') updateSyncUI();
+      else renderYtMusic();
     }
 
     document.querySelectorAll('.ytm-sub-tab').forEach(btn => {
