@@ -610,6 +610,16 @@
             <!-- YouTube Stage -->
             <div id="ytStage" class="w-full h-full hidden relative">
               <div id="ytPlayerMount" class="w-full h-full"></div>
+              <div id="ytLiteCover" class="hidden absolute inset-0 z-10 bg-slate-950 flex-col items-center justify-center p-5 text-center space-y-2.5">
+                <div class="px-3 py-1 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-500/40 text-[11px] font-bold">
+                  ⚡ CHẾ ĐỘ NGHE NHẸ 4G/5G · TIẾT KIỆM DATA
+                </div>
+                <div id="ytLiteTitle" class="text-white font-bold text-base sm:text-lg max-w-md truncate">Đang phát nhạc...</div>
+                <div class="text-slate-300 text-xs">Ưu tiên âm thanh độ trễ thấp · Không dựng hình HD để chuyển bài nhanh nhất</div>
+                <button id="btnShowVideoFromLite" class="px-3.5 py-1.5 rounded-xl bg-white/10 hover:bg-white/20 text-white text-xs font-semibold border border-white/15 transition">
+                  📺 Hiện lại khung video
+                </button>
+              </div>
               <div id="ytErrorBanner" class="hidden absolute inset-0 z-20 bg-slate-950/92 flex-col items-center justify-center p-5 text-center space-y-3">
                 <div class="px-3 py-1 rounded-full bg-amber-500/20 text-amber-300 border border-amber-500/40 text-[11px] font-bold">
                   Thông báo trình phát YouTube
@@ -756,6 +766,10 @@
               <button id="btnWakeLock" class="px-3 py-1.5 rounded-xl text-xs font-semibold flex items-center gap-1.5 pill-idle transition">
                 <span>🔋</span>
                 <span id="wakeLockLabel">Giữ màn hình</span>
+              </button>
+              <button id="btnLiteMode" class="px-3 py-1.5 rounded-xl text-xs font-semibold flex items-center gap-1.5 pill-idle transition" title="Ưu tiên tốc độ chuyển bài & tiết kiệm dung lượng 4G/5G">
+                <span>⚡</span>
+                <span id="liteModeLabel">Nghe nhẹ 4G/5G</span>
               </button>
             </div>
 
@@ -1270,7 +1284,7 @@
         return fallback;
       }
     }
-    const SYNCABLE_KEYS = ['favorites', 'playlists', 'customTracks', 'customYtMusic', 'customRadios', 'themeId'];
+    const SYNCABLE_KEYS = ['favorites', 'playlists', 'customTracks', 'customYtMusic', 'customRadios', 'themeId', 'liteMode'];
     let autoSyncDebounce = null;
 
     function saveStore(key, val) {
@@ -1311,6 +1325,7 @@
       sleepInterval: null,
       themeId: loadStore('themeId', loadStore('darkMode', false) ? 'dark_emerald' : 'mint_emerald'),
       accentRgb: '5, 150, 105',
+      liteMode: loadStore('liteMode', false),
       syncToken: loadStore('syncToken', ''),
       syncGistId: loadStore('syncGistId', ''),
       autoSync: loadStore('autoSync', true),
@@ -1480,7 +1495,7 @@
           events: {
             onReady: (e) => {
               ytPlayerReady = true;
-              try { e.target.setVolume(state.muted ? 0 : state.volume); } catch (err) {}
+              try { e.target.setVolume(state.muted ? 0 : state.volume); if (state.liteMode && e.target.setPlaybackQuality) e.target.setPlaybackQuality('small'); } catch (err) {}
             },
             onStateChange: (e) => {
               if (e.data === YT.PlayerState.PLAYING) {
@@ -1518,7 +1533,7 @@
             return;
           }
           if (videoId && typeof ytPlayer.loadVideoById === 'function') {
-            ytPlayer.loadVideoById({ videoId: videoId, startSeconds: 0, suggestedQuality: 'medium' });
+            ytPlayer.loadVideoById({ videoId: videoId, startSeconds: 0, suggestedQuality: state.liteMode ? 'small' : 'medium' });
             return;
           }
         } catch (err) {
@@ -1726,6 +1741,7 @@
       el('barTrackTitle').textContent = track.title;
       el('barTrackMeta').textContent = track.artist || 'Duy Nhất Pro';
       el('ssTrackTitle').textContent = track.title;
+      if (el('ytLiteTitle')) el('ytLiteTitle').textContent = track.title;
 
       const badgeMap = { yt: 'YT', ytPlaylist: 'YTM', radio: 'FM', localAudio: 'MP3', localVideo: 'MP4', hlsVideo: 'TV', ambient: 'OFFLINE' };
       el('barSourceBadge').textContent = badgeMap[track.type] || 'PRO';
@@ -2849,6 +2865,32 @@
 
     el('btnWakeLock').addEventListener('click', toggleWakeLock);
 
+    function applyLiteMode(enabled, save = true) {
+      state.liteMode = !!enabled;
+      if (save) saveStore('liteMode', state.liteMode);
+      el('btnLiteMode').classList.toggle('pill-active', state.liteMode);
+      el('btnLiteMode').classList.toggle('pill-idle', !state.liteMode);
+      el('liteModeLabel').textContent = state.liteMode ? 'Nghe nhẹ 4G/5G: BẬT' : 'Nghe nhẹ 4G/5G';
+      const cover = el('ytLiteCover');
+      if (cover) {
+        cover.classList.toggle('hidden', !state.liteMode);
+        cover.classList.toggle('flex', state.liteMode);
+      }
+      if (ytPlayer && ytPlayerReady && typeof ytPlayer.setPlaybackQuality === 'function') {
+        try { ytPlayer.setPlaybackQuality(state.liteMode ? 'small' : 'medium'); } catch (e) {}
+      }
+    }
+
+    el('btnLiteMode').addEventListener('click', () => {
+      applyLiteMode(!state.liteMode, true);
+      showToast(state.liteMode ? 'Đã bật Chế độ Nghe nhẹ 4G/5G (tiết kiệm data & chuyển bài nhanh)' : 'Đã tắt Chế độ Nghe nhẹ — hiện lại khung video');
+    });
+
+    el('btnShowVideoFromLite').addEventListener('click', () => {
+      applyLiteMode(false, true);
+      showToast('Đã hiện lại khung video YouTube');
+    });
+
     // Volume & Mute
     el('volumeSlider').addEventListener('input', (e) => {
       state.muted = false;
@@ -3575,6 +3617,7 @@
 
     // Initial boot
     applyThemeById(state.themeId, false);
+    applyLiteMode(state.liteMode, false);
     applyVolume(state.volume);
     updateLikeCurrentButton();
     renderAllLists();
