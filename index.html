@@ -206,6 +206,10 @@
 
       <!-- Sidebar Footer Actions -->
       <div class="space-y-2 pt-4 border-t border-[var(--border-soft)]">
+        <button id="sidebarSyncBtn" class="w-full flex items-center justify-center gap-2 px-3 py-2.5 rounded-xl bg-emerald-50 text-emerald-700 border border-emerald-200 hover:bg-emerald-100 dark:bg-emerald-950/50 dark:text-emerald-300 dark:border-emerald-800/60 text-xs font-semibold transition">
+          <span>☁️</span>
+          <span>Đồng Bộ Đa Thiết Bị</span>
+        </button>
         <button id="sidebarScreensaverBtn" class="w-full flex items-center justify-center gap-2 px-3 py-2.5 rounded-xl subtle-bg hover:border-emerald-500 text-xs font-semibold transition">
           <svg class="w-4 h-4 text-emerald-600 dark:text-emerald-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
           <span>Màn Hình Chờ</span>
@@ -235,6 +239,11 @@
         </div>
 
         <div class="flex items-center gap-2 shrink-0">
+          <button id="headerSyncBtn" class="px-3 py-2 rounded-xl subtle-bg hover:border-emerald-500 text-xs font-semibold flex items-center gap-1.5 transition" title="Đồng bộ Playlist & Yêu thích nhiều thiết bị">
+            <span>☁️</span>
+            <span class="hidden sm:inline">Đồng bộ</span>
+            <span id="syncDot" class="w-2 h-2 rounded-full bg-slate-400"></span>
+          </button>
           <button id="headerMuteBtn" class="p-2 rounded-xl subtle-bg hover:border-emerald-500 transition" title="Tắt / Bật tiếng">
             <svg id="headerMuteIcon" class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15.536 8.464a5 5 0 010 7.072m2.828-9.9a9 9 0 010 12.728M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15z"/></svg>
           </button>
@@ -632,6 +641,74 @@
     </div>
   </div>
 
+  <!-- Modal: Multi-Device Sync (GitHub Gist Cloud + Sync Code + JSON Backup) -->
+  <div id="syncModal" class="fixed inset-0 z-50 bg-slate-950/60 backdrop-blur-xs hidden items-center justify-center p-4">
+    <div class="surface-card rounded-2xl max-w-lg w-full max-h-[90vh] overflow-y-auto p-5 space-y-4 shadow-2xl">
+      <div class="flex items-center justify-between border-b border-[var(--border-soft)] pb-3">
+        <div>
+          <h3 class="font-bold text-base flex items-center gap-2"><span>☁️</span><span>Đồng Bộ Nhiều Thiết Bị</span></h3>
+          <p class="text-[11px] text-[var(--text-muted)]">Đồng bộ Yêu thích, Playlist, YouTube Music & Radio tự động giữa điện thoại và máy tính.</p>
+        </div>
+        <button id="closeSyncModalBtn" class="p-1.5 rounded-lg hover:bg-[var(--bg-subtle)] text-[var(--text-muted)]">✕</button>
+      </div>
+
+      <!-- Status Summary -->
+      <div class="p-3 rounded-xl subtle-bg flex flex-wrap items-center justify-between gap-2 text-xs">
+        <div>
+          <div class="font-semibold" id="syncStatusTitle">Chưa kết nối đồng bộ đám mây</div>
+          <div class="text-[11px] text-[var(--text-muted)]" id="syncStatusSub">Dữ liệu hiện lưu trên thiết bị này.</div>
+        </div>
+        <span id="syncSummaryCounts" class="px-2.5 py-1 rounded-lg bg-emerald-100 text-emerald-700 dark:bg-emerald-900/50 dark:text-emerald-300 font-semibold text-[11px]"></span>
+      </div>
+
+      <!-- Method 1: GitHub Gist Cloud Sync (2-way, Automatic) -->
+      <div class="space-y-2.5 p-3.5 rounded-xl border border-[var(--border-soft)]">
+        <div class="flex items-center justify-between gap-2">
+          <div class="font-bold text-xs uppercase tracking-wider text-emerald-600 dark:text-emerald-400">Cách 1 · Đồng Bộ Đám Mây GitHub Gist (Tự động)</div>
+          <label class="flex items-center gap-1.5 text-xs font-medium cursor-pointer">
+            <input id="autoSyncToggle" type="checkbox" class="rounded accent-emerald-600" />
+            <span>Tự động</span>
+          </label>
+        </div>
+        <p class="text-[11px] text-[var(--text-muted)] leading-relaxed">
+          Dùng tài khoản GitHub của chính bạn (hoàn toàn miễn phí, không qua máy chủ trung gian). Tạo <strong>Personal Access Token (classic)</strong> chỉ tick 1 ô <code>gist</code> tại <strong>github.com/settings/tokens</strong> rồi dán vào đây.
+        </p>
+        <div class="space-y-2">
+          <input id="syncTokenInput" type="password" placeholder="GitHub Token (ghp_... chỉ cần quyền gist)" class="w-full px-3 py-2 rounded-xl subtle-bg text-xs focus:outline-none focus:border-emerald-500" />
+          <input id="syncGistIdInput" type="text" placeholder="Gist ID (để trống nếu tạo mới lần đầu)" class="w-full px-3 py-2 rounded-xl subtle-bg text-xs focus:outline-none focus:border-emerald-500" />
+        </div>
+        <div class="grid grid-cols-2 sm:grid-cols-3 gap-2 pt-1">
+          <button id="btnCloudPush" class="px-3 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold transition">⬆ Lưu lên mây</button>
+          <button id="btnCloudPull" class="px-3 py-2 rounded-xl subtle-bg hover:border-emerald-500 text-xs font-semibold transition">⬇ Tải về máy này</button>
+          <button id="btnCopyCloudSetup" class="col-span-2 sm:col-span-1 px-3 py-2 rounded-xl subtle-bg hover:border-emerald-500 text-xs font-semibold transition">📋 Chép mã nối máy</button>
+        </div>
+        <div class="pt-1 flex gap-2">
+          <input id="quickSetupCodeInput" type="text" placeholder="Dán mã nối máy từ thiết bị khác để cài nhanh..." class="flex-1 min-w-0 px-3 py-1.5 rounded-xl subtle-bg text-xs focus:outline-none focus:border-emerald-500" />
+          <button id="btnApplySetupCode" class="px-3 py-1.5 rounded-xl subtle-bg hover:border-emerald-500 text-xs font-semibold shrink-0">Kết nối</button>
+        </div>
+      </div>
+
+      <!-- Method 2: Instant Transfer Without Login (Sync Code / File) -->
+      <div class="space-y-2.5 p-3.5 rounded-xl border border-[var(--border-soft)]">
+        <div class="font-bold text-xs uppercase tracking-wider text-[var(--text-muted)]">Cách 2 · Chuyển Nhanh Không Cần Token (Mã / Tệp)</div>
+        <div class="grid grid-cols-2 gap-2">
+          <button id="btnCopyDataCode" class="px-3 py-2 rounded-xl subtle-bg hover:border-emerald-500 text-xs font-semibold transition">📋 Sao chép mã dữ liệu</button>
+          <button id="btnExportJson" class="px-3 py-2 rounded-xl subtle-bg hover:border-emerald-500 text-xs font-semibold transition">💾 Tải tệp sao lưu (.json)</button>
+        </div>
+        <div class="flex gap-2">
+          <input id="pasteDataCodeInput" type="text" placeholder="Dán mã dữ liệu từ thiết bị khác vào đây..." class="flex-1 min-w-0 px-3 py-2 rounded-xl subtle-bg text-xs focus:outline-none focus:border-emerald-500" />
+          <button id="btnImportDataCode" class="px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold shrink-0">Nhập mã</button>
+        </div>
+        <div>
+          <label class="w-full block text-center px-3 py-2 rounded-xl subtle-bg hover:border-emerald-500 text-xs font-semibold cursor-pointer transition">
+            📂 Khôi phục từ tệp sao lưu (.json)
+            <input id="importJsonInput" type="file" accept=".json,application/json" class="hidden" />
+          </label>
+        </div>
+      </div>
+    </div>
+  </div>
+
   <!-- Toast Notification -->
   <div id="toast" class="fixed bottom-5 right-5 z-50 px-4 py-2.5 rounded-xl bg-slate-900 text-white text-xs font-medium shadow-lg border border-emerald-500/40 opacity-0 pointer-events-none transition-opacity duration-200"></div>
 
@@ -732,10 +809,16 @@
         return fallback;
       }
     }
+    const SYNCABLE_KEYS = ['favorites', 'playlists', 'customTracks', 'customYtMusic', 'customRadios'];
+    let autoSyncDebounce = null;
+
     function saveStore(key, val) {
       try {
         localStorage.setItem('dnp_' + key, JSON.stringify(val));
       } catch (e) {}
+      if (SYNCABLE_KEYS.includes(key) && typeof scheduleAutoCloudSync === 'function') {
+        scheduleAutoCloudSync();
+      }
     }
 
     const state = {
@@ -764,7 +847,11 @@
       wakeLockObj: null,
       sleepTimerEnd: null,
       sleepInterval: null,
-      darkMode: loadStore('darkMode', false)
+      darkMode: loadStore('darkMode', false),
+      syncToken: loadStore('syncToken', ''),
+      syncGistId: loadStore('syncGistId', ''),
+      autoSync: loadStore('autoSync', true),
+      lastSyncAt: loadStore('lastSyncAt', '')
     };
 
     // Media engine handles
@@ -1178,6 +1265,10 @@
           });
         }
         startVisualizer();
+    updateSyncUI();
+    if (state.autoSync && state.syncToken && state.syncGistId) {
+      pullFromGitHubGist(true);
+    }
       } else if (track.type === 'localAudio') {
         el('ytStage').classList.add('hidden');
         el('localVideoEl').classList.add('hidden');
@@ -2221,7 +2312,288 @@
       if (e.key === 'Escape') {
         closeScreensaver();
         closeModal();
+        closeSyncModal();
       }
+    });
+
+    // =========================================================================
+    // 12. MULTI-DEVICE SYNC ENGINE (GitHub Gist Cloud + Sync Code + JSON)
+    // =========================================================================
+    function buildSyncPayload() {
+      return {
+        app: 'DuyNhatPro',
+        version: 1,
+        updatedAt: new Date().toISOString(),
+        favorites: state.favorites,
+        playlists: state.playlists,
+        customTracks: state.customTracks,
+        customYtMusic: state.customYtMusic,
+        customRadios: state.customRadios
+      };
+    }
+
+    function applySyncPayload(data) {
+      if (!data || typeof data !== 'object') return false;
+      if (Array.isArray(data.favorites)) state.favorites = data.favorites;
+      if (Array.isArray(data.playlists)) state.playlists = data.playlists;
+      if (Array.isArray(data.customTracks)) state.customTracks = data.customTracks;
+      if (Array.isArray(data.customYtMusic)) state.customYtMusic = data.customYtMusic;
+      if (Array.isArray(data.customRadios)) state.customRadios = data.customRadios;
+
+      try {
+        localStorage.setItem('dnp_favorites', JSON.stringify(state.favorites));
+        localStorage.setItem('dnp_playlists', JSON.stringify(state.playlists));
+        localStorage.setItem('dnp_customTracks', JSON.stringify(state.customTracks));
+        localStorage.setItem('dnp_customYtMusic', JSON.stringify(state.customYtMusic));
+        localStorage.setItem('dnp_customRadios', JSON.stringify(state.customRadios));
+      } catch (e) {}
+
+      updateLikeCurrentButton();
+      renderAllLists();
+      updateSyncUI();
+      return true;
+    }
+
+    function utf8ToB64(str) {
+      return btoa(unescape(encodeURIComponent(str)));
+    }
+    function b64ToUtf8(b64) {
+      return decodeURIComponent(escape(atob(b64)));
+    }
+
+    async function copyTextSafe(text) {
+      try {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          await navigator.clipboard.writeText(text);
+          return true;
+        }
+      } catch (e) {}
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      let ok = false;
+      try { ok = document.execCommand('copy'); } catch (e) {}
+      document.body.removeChild(ta);
+      return ok;
+    }
+
+    function updateSyncUI() {
+      const connected = Boolean(state.syncToken && state.syncGistId);
+      const dot = el('syncDot');
+      dot.className = 'w-2 h-2 rounded-full ' + (connected ? 'bg-emerald-500 live-dot' : 'bg-slate-400');
+
+      el('syncSummaryCounts').textContent = `❤️ ${state.favorites.length} · 📁 ${state.playlists.length} · 🎧 ${state.customYtMusic.length}`;
+      el('syncTokenInput').value = state.syncToken || '';
+      el('syncGistIdInput').value = state.syncGistId || '';
+      el('autoSyncToggle').checked = !!state.autoSync;
+
+      if (connected) {
+        el('syncStatusTitle').textContent = 'Đã kết nối đồng bộ GitHub Gist';
+        el('syncStatusSub').textContent = state.lastSyncAt
+          ? `Lần đồng bộ gần nhất: ${state.lastSyncAt} · Gist: ${state.syncGistId.slice(0, 10)}...`
+          : `Gist ID: ${state.syncGistId.slice(0, 12)}...`;
+      } else {
+        el('syncStatusTitle').textContent = 'Chưa kết nối đồng bộ đám mây';
+        el('syncStatusSub').textContent = 'Dữ liệu hiện lưu trên thiết bị này. Dùng Cách 1 hoặc Cách 2 để đồng bộ.';
+      }
+    }
+
+    function scheduleAutoCloudSync() {
+      if (!state.autoSync || !state.syncToken || !state.syncGistId) return;
+      clearTimeout(autoSyncDebounce);
+      autoSyncDebounce = setTimeout(() => {
+        pushToGitHubGist(true);
+      }, 1500);
+    }
+
+    async function pushToGitHubGist(silent = false) {
+      const token = (el('syncTokenInput').value || state.syncToken || '').trim();
+      let gistId = (el('syncGistIdInput').value || state.syncGistId || '').trim();
+      if (!token) {
+        if (!silent) showToast('Vui lòng nhập GitHub Token (quyền gist)');
+        return;
+      }
+
+      state.syncToken = token;
+      saveStore('syncToken', token);
+
+      const payloadStr = JSON.stringify(buildSyncPayload(), null, 2);
+      const headers = {
+        'Authorization': 'token ' + token,
+        'Accept': 'application/vnd.github+json',
+        'Content-Type': 'application/json'
+      };
+
+      try {
+        if (!silent) showToast('Đang lưu dữ liệu lên GitHub Gist...');
+        const url = gistId ? `https://api.github.com/gists/${gistId}` : 'https://api.github.com/gists';
+        const method = gistId ? 'PATCH' : 'POST';
+        const body = {
+          description: 'Duy Nhat Pro — Dong Bo Playlist & Yeu Thich',
+          public: false,
+          files: {
+            'duy-nhat-pro-sync.json': { content: payloadStr }
+          }
+        };
+        const res = await fetch(url, { method, headers, body: JSON.stringify(body) });
+        if (!res.ok) throw new Error('HTTP ' + res.status);
+        const json = await res.json();
+        state.syncGistId = json.id;
+        state.lastSyncAt = new Date().toLocaleTimeString('vi-VN');
+        saveStore('syncGistId', state.syncGistId);
+        saveStore('lastSyncAt', state.lastSyncAt);
+        updateSyncUI();
+        if (!silent) showToast('Đã lưu đồng bộ lên mây thành công!');
+      } catch (err) {
+        if (!silent) showToast('Lỗi lưu mây: kiểm tra lại Token (cần quyền gist) hoặc Gist ID');
+      }
+    }
+
+    async function pullFromGitHubGist(silent = false) {
+      const token = (el('syncTokenInput').value || state.syncToken || '').trim();
+      const gistId = (el('syncGistIdInput').value || state.syncGistId || '').trim();
+      if (!token || !gistId) {
+        if (!silent) showToast('Cần nhập cả GitHub Token và Gist ID để tải về');
+        return;
+      }
+
+      state.syncToken = token;
+      state.syncGistId = gistId;
+      saveStore('syncToken', token);
+      saveStore('syncGistId', gistId);
+
+      try {
+        if (!silent) showToast('Đang tải dữ liệu từ GitHub Gist...');
+        const res = await fetch(`https://api.github.com/gists/${gistId}`, {
+          headers: {
+            'Authorization': 'token ' + token,
+            'Accept': 'application/vnd.github+json'
+          }
+        });
+        if (!res.ok) throw new Error('HTTP ' + res.status);
+        const json = await res.json();
+        const fileObj = json.files && json.files['duy-nhat-pro-sync.json'];
+        if (!fileObj || !fileObj.content) throw new Error('Missing sync file');
+        const data = JSON.parse(fileObj.content);
+        applySyncPayload(data);
+        state.lastSyncAt = new Date().toLocaleTimeString('vi-VN');
+        saveStore('lastSyncAt', state.lastSyncAt);
+        updateSyncUI();
+        if (!silent) showToast('Đã đồng bộ dữ liệu về thiết bị này!');
+      } catch (err) {
+        if (!silent) showToast('Không tải được dữ liệu: kiểm tra lại Token hoặc Gist ID');
+      }
+    }
+
+    function openSyncModal() {
+      updateSyncUI();
+      el('syncModal').classList.remove('hidden');
+      el('syncModal').classList.add('flex');
+    }
+    function closeSyncModal() {
+      el('syncModal').classList.add('hidden');
+      el('syncModal').classList.remove('flex');
+    }
+
+    el('headerSyncBtn').addEventListener('click', openSyncModal);
+    el('sidebarSyncBtn').addEventListener('click', () => { closeMobileSidebar(); openSyncModal(); });
+    el('closeSyncModalBtn').addEventListener('click', closeSyncModal);
+    el('syncModal').addEventListener('click', (e) => {
+      if (e.target === el('syncModal')) closeSyncModal();
+    });
+
+    el('autoSyncToggle').addEventListener('change', (e) => {
+      state.autoSync = e.target.checked;
+      saveStore('autoSync', state.autoSync);
+      showToast(state.autoSync ? 'Đã bật tự động đồng bộ' : 'Đã tắt tự động đồng bộ');
+    });
+
+    el('btnCloudPush').addEventListener('click', () => pushToGitHubGist(false));
+    el('btnCloudPull').addEventListener('click', () => pullFromGitHubGist(false));
+
+    el('btnCopyCloudSetup').addEventListener('click', async () => {
+      const token = (el('syncTokenInput').value || state.syncToken || '').trim();
+      const gistId = (el('syncGistIdInput').value || state.syncGistId || '').trim();
+      if (!token || !gistId) {
+        showToast('Hãy bấm "Lưu lên mây" lần đầu để tạo Gist ID trước');
+        return;
+      }
+      const code = 'DNP_CLOUD:' + utf8ToB64(JSON.stringify({ t: token, g: gistId }));
+      const ok = await copyTextSafe(code);
+      showToast(ok ? 'Đã sao chép mã nối máy! Gửi sang máy khác để dán vào.' : 'Không thể sao chép tự động');
+    });
+
+    el('btnApplySetupCode').addEventListener('click', () => {
+      const raw = el('quickSetupCodeInput').value.trim();
+      if (!raw.startsWith('DNP_CLOUD:')) {
+        showToast('Mã nối máy không đúng định dạng DNP_CLOUD:...');
+        return;
+      }
+      try {
+        const parsed = JSON.parse(b64ToUtf8(raw.slice('DNP_CLOUD:'.length)));
+        if (!parsed.t || !parsed.g) throw new Error('Invalid');
+        el('syncTokenInput').value = parsed.t;
+        el('syncGistIdInput').value = parsed.g;
+        el('quickSetupCodeInput').value = '';
+        pullFromGitHubGist(false);
+      } catch (e) {
+        showToast('Mã nối máy bị lỗi hoặc không hợp lệ');
+      }
+    });
+
+    el('btnCopyDataCode').addEventListener('click', async () => {
+      const code = 'DNP_DATA:' + utf8ToB64(JSON.stringify(buildSyncPayload()));
+      const ok = await copyTextSafe(code);
+      showToast(ok ? 'Đã sao chép mã dữ liệu (Yêu thích + Playlist)!' : 'Không thể sao chép');
+    });
+
+    el('btnImportDataCode').addEventListener('click', () => {
+      const raw = el('pasteDataCodeInput').value.trim();
+      if (!raw.startsWith('DNP_DATA:')) {
+        showToast('Mã dữ liệu cần bắt đầu bằng DNP_DATA:');
+        return;
+      }
+      try {
+        const data = JSON.parse(b64ToUtf8(raw.slice('DNP_DATA:'.length)));
+        applySyncPayload(data);
+        el('pasteDataCodeInput').value = '';
+        showToast('Đã nhập toàn bộ Yêu thích & Playlist thành công!');
+      } catch (e) {
+        showToast('Mã dữ liệu không hợp lệ');
+      }
+    });
+
+    el('btnExportJson').addEventListener('click', () => {
+      const blob = new Blob([JSON.stringify(buildSyncPayload(), null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'duy-nhat-pro-backup.json';
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      showToast('Đã tải tệp sao lưu duy-nhat-pro-backup.json');
+    });
+
+    el('importJsonInput').addEventListener('change', (e) => {
+      const file = e.target.files && e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        try {
+          const data = JSON.parse(reader.result);
+          applySyncPayload(data);
+          showToast('Đã khôi phục dữ liệu từ tệp JSON!');
+        } catch (err) {
+          showToast('Tệp JSON không hợp lệ');
+        }
+      };
+      reader.readAsText(file);
+      e.target.value = '';
     });
 
     // Initial boot
